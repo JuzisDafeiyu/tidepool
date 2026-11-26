@@ -26,7 +26,7 @@
 | 画图 / 改图 | ComfyUI（`D:\Comfy-Desktop\ComfyUI`，默认 `127.0.0.1:8188`）+ Qwen-Image 模型 + feiyu LoRA | `xi-image` |
 | 手机操控 | MuMu 模拟器 + ADB | `xi-phone` |
 | 视频理解 / 刷视频 | ffmpeg、yt-dlp（GPU 加速更好） | `xi-video` + 宿主 video 工具 |
-| 语音 | faster-whisper（收）+ GPT-SoVITS（发） | `xi-voice` |
+| 语音 | 收：faster-whisper（本地，模型在 `data/models/`）；发：**CosyVoice3 常驻服务跑在 WSL 里**（`http://localhost:9882`，`E:\feiyu-cosy-serve\server.py`）。`.env` 里三个 ASR 路径要写绝对路径 | `xi-voice` |
 | 情绪打分（Laya） | `.venv-laya` 的 Python + 模型权重（约 647MB） | `xi-persona` |
 | 桌宠小窗 | Electron（`electron-live2d`，默认监听 `127.0.0.1:38091`） | `xi-live2d` |
 | 宿主联网搜索（`web_search` / `web_fetch`） | 本机搜索代理 `npm run websearch:start`（`127.0.0.1:38090`，`scripts/websearch/server.ts`） | 宿主 `dsh-web-deepseek-api` |
@@ -86,9 +86,9 @@ node xi-plugins/tools/link-profile.mjs --check
 | 新会话建不出来，报 `agent-preset/invalid … never started` | preset 里挂了个加载不了的插件行。去 `xi-preset/index.js` 的插件列表逐个查（`list_agents` / 宿主日志会指名） |
 | 派子智能体报 `Unknown agent preset` | `tool-subagent` 的 `agentPreset` 填了不存在的 id。她要的默认值是 `standard` |
 | 改了插件但没效果 | **没重启宿主**。代码、preset、profile 改动都要重启（会话里用 `dsh_restart`） |
-| 改了 patch，重启又变回去 | 你改的是 `~/.dsh/profiles/**`，被 `setup.mjs` 覆盖了。改仓库的 `dsh/cordis.patch.yml` |
+| 改了 patch，重启又变回去 | 我改的是 `~/.dsh/profiles/**`，被 `setup.mjs` 覆盖了。改仓库的 `dsh/cordis.patch.yml` |
 | 界面里她说话好好的，QQ 没消息 | OneBot 端没连上，或 `xi-dialog` 的 `privateSessionId` 不对——**要和 `xi-phone`、`xi-own-time.selfSessionId`、`.env` 的 `XI_PRIVATE_SESSION_ID` 四处一致**（本机都是 `xi-qq-20261125`） |
-| `SessionAlreadyOwnedError` | 同一条会话被两个宿主同时占着（比如你开了第二个做测试）。关一个；起测试宿主时 `XI_REPO_ROOT` 必须指到仓库**外** |
+| `SessionAlreadyOwnedError` | 同一条会话被两个宿主同时占着（比如我开了第二个做测试）。关一个；起测试宿主时 `XI_REPO_ROOT` 必须指到仓库**外** |
 | 一个命令都跑不了（`0xC0000142` 之类） | 先怀疑宿主，重启宿主；不要先怀疑代码 |
 | 她晚上自己说话 / 不说话 | 看 `xi-own-time` 的 `enabled` 与 `selfSessionId`（`xi-proactive` 已退役，改它没用） |
 | 表情包 / 画图突然说「没开通」 | `xi-persona-prompt` 的 `stickerEnabled` / `imageEnabled` 没传到（在 `xi-preset` 的 `config.persona` 里配） |

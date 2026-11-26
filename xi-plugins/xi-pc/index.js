@@ -220,7 +220,7 @@ export function apply(ctx, config) {
 
   /** 把他的屏幕截图发到 QQ 私聊；dry-run 时如实说没真发 */
   const share = async (sessionId, png, caption) => {
-    if (!(ownerQq > 0)) return { ok: false, reason: '还不知道你的 QQ 号，发不出去' };
+    if (!(ownerQq > 0)) return { ok: false, reason: '还不知道我的 QQ 号，发不出去' };
 
     const onebot = ctx.get?.('xiOnebot', false);
     if (!onebot?.sendPrivateMsg) return { ok: false, reason: '发送通道还没就绪' };

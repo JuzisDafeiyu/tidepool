@@ -119,8 +119,8 @@ profile 层的插件是**全局**的：它们的工具、提示段、服务对�
 | 来源 | 作用域 | 例子 |
 |---|---|---|
 | 宿主的 harness 身份（`You are an AI agent powered by DeepSeek Harness…`） | 全局 | 开头那句英文 |
-| `xi-persona-prompt`（`persona.md`） | **preset（xi）** | 【你的底色】【你的样子】… |
-| 各插件注册的 `systemPrompt.context` | 全局（因为它们挂在 profile） | 【在杀戮尖塔里】【你的手机】【画图能力】 |
+| `xi-persona-prompt`（`persona.md`） | **preset（xi）** | 【我的底色】【我的样子】… |
+| 各插件注册的 `systemPrompt.context` | 全局（因为它们挂在 profile） | 【在杀戮尖塔里】【我的手机】【画图能力】 |
 | 宿主与插件注册的变量 / runtime context | 全局 | 【现在】【当前心情】 |
 
 **两条硬规矩（20261125 定）：**
@@ -178,7 +178,7 @@ profile 层的插件是**全局**的：它们的工具、提示段、服务对�
 | 活 profile 与仓库 patch 分叉 | 活档 `~/.dsh/profiles/desktop/cordis.patch.yml`（4,879 B）比仓库 `dsh/cordis.patch.yml`（1,171 B）多出本机追加段；直接跑 `setup.mjs` 会回退（见 `README.md` §2 注） |
 | 视频域 | `xi-video` 目前只做权限门，抽帧 / 理解靠宿主的 video 工具 |
 | 群聊 | 整块禁用（`GROUP_ENABLED=false`），代码在、改一行能回 |
-| 语音 | `xi-voice` 有收 / 发两条路，依赖本地 whisper / GPT-SoVITS，环境不全时会静默降级 |
+| 语音 | **两条路都通了**（20261126）：收 = 本地 faster-whisper（`data/models/faster-whisper-large-v3`，三个路径必须在 `.env` 里写**绝对**路径，相对路径会被解析到仓库的上一级）；发 = CosyVoice3 常驻服务跑在 **WSL（Ubuntu-24.04）** 里，`http://localhost:9882/tts`，音色 cute / gentle。`[语音]` 标记的处理在 **`xi-onebot` 的私聊发送口**（不是 xi-dialog：她走 dsh 会话说话时不经过那条路）。合成走 `node:http` 不用 `fetch`——宿主进程里 fetch 对本地服务一律 `fetch failed` |
 
 > **20261126 闭环的一条（留作教训）**：新插件 `xi-numen` 上线时曾在四处清单里缺席——`xi-bundle/package.json` 依赖、`dsh/setup.mjs` 清单、`xi-config-ui` 面板分组（`xi-shared` 也漏了 setup / 面板两处），`selfcheck` 当时 exit 1。当天已全部补齐，现在 `selfcheck` 全绿（bundle 依赖 43 个 / setup 清单 47 个 / 面板分组 43 个）。**加新插件要一次把这四处补全**，`selfcheck` 就是抓这个的。
 

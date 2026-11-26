@@ -38,7 +38,7 @@ export function createStardewTools(options) {
      * 不查这个标记的话，这一轮剩下的几步还会照打。 */
     if (isPlayStopped(options?.stopFile ?? options?.cfg?.stopFile)) return '他刚说别玩了，这就停。要接着玩他说一声。';
 
-    if (turn.isGroup) return '游戏只在我和你的私聊里玩，群里我不上号。';
+    if (turn.isGroup) return '游戏只在我和他的私聊里玩，群里我不上号。';
     const speaker = Number(turn.speakerQq ?? 0) || 0;
     if (speaker !== 0 && (!(ownerQq > 0) || speaker !== ownerQq)) return '这个只有他能用。';
     return null;
@@ -85,7 +85,7 @@ export function createStardewTools(options) {
   tool({
     name: 'stv_look',
     description:
-      '看一眼星露谷现在的样子：什么季节什么时候、你在哪个地图哪一格、体力金钱、背包、附近值得动的东西。想看全局用这个；只要一句短状态用 stv_status。',
+      '看一眼星露谷现在的样子：什么季节什么时候、我在哪个地图哪一格、体力金钱、背包、附近值得动的东西。想看全局用这个；只要一句短状态用 stv_status。',
     parameters: { type: 'object', properties: {}, additionalProperties: false },
     async execute() {
       const denied = gate();
@@ -110,7 +110,7 @@ export function createStardewTools(options) {
   tool({
     name: 'stv_goto',
     description:
-      '走到某一格，**会等你真的走到再回话**（走到了说「到了 (x,y)」，没走到说清现在在哪、还在往哪走）。到了之后用 stv_use 动手。要**出门 / 进屋**（换地图）时带上 location（比如 Farm、FarmHouse）：mod 先走到门口那格，切图由游戏自己完成。回话说「还在走」时不用重发，等一会儿再动手。',
+      '走到某一格，**会等我真的走到再回话**（走到了说「到了 (x,y)」，没走到说清现在在哪、还在往哪走）。到了之后用 stv_use 动手。要**出门 / 进屋**（换地图）时带上 location（比如 Farm、FarmHouse）：mod 先走到门口那格，切图由游戏自己完成。回话说「还在走」时不用重发，等一会儿再动手。',
     parameters: {
       type: 'object',
       properties: {
@@ -182,7 +182,7 @@ export function createStardewTools(options) {
   tool({
     name: 'stv_select',
     description:
-      '把背包里的东西换到手里（只限快捷栏前 12 格）。按名字给（比如「锄头」）或按格号（slot，0 起）。stv_use 用的是手里正在拿的东西：锄地前先换锄头、砍树前先换斧头。回执会说换成了什么；没找到会告诉你快捷栏里现在都有什么。',
+      '把背包里的东西换到手里（只限快捷栏前 12 格）。按名字给（比如「锄头」）或按格号（slot，0 起）。stv_use 用的是手里正在拿的东西：锄地前先换锄头、砍树前先换斧头。回执会说换成了什么；没找到会告诉我快捷栏里现在都有什么。',
     parameters: {
       type: 'object',
       properties: {

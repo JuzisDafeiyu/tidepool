@@ -46,7 +46,7 @@ export function createSpireTools(options) {
       }
       return '他刚说别玩了，这局就停。要接着玩他说一声。';
     }
-    if (turn.isGroup) return '游戏只在我和你的私聊里玩，群里我不上号。';
+    if (turn.isGroup) return '游戏只在我和他的私聊里玩，群里我不上号。';
     const speaker = Number(turn.speakerQq ?? 0) || 0;
     if (speaker !== 0 && (!(Number(ownerQq) > 0) || speaker !== Number(ownerQq))) {
       return '这个只有他能用。';

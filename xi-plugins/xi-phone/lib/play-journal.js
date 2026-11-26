@@ -14,7 +14,7 @@ import { dayKey, formatStamp } from './util.js';
 
 /** 注入块抬头：说清来源，别让她把旧记录当成「正在发生」 */
 const HEADER =
-  '【最近几次自己玩的记录】（系统按你当时的动作整理的，不是让你复述；想翻更早的用 memory_recall）';
+  '【最近几次自己玩的记录】（系统按我当时的动作整理的，不是让我复述；想翻更早的用 memory_recall）';
 const MAX_ROUND_CHARS = 200;
 const MAX_BRIEF_CHARS = 700;
 const DEFAULT_BRIEF_ROUNDS = 3;

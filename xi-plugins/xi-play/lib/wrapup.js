@@ -26,10 +26,10 @@ export function buildWrapUpPrompt(input) {
   const lines = [`（游戏刚结束）今天在 ${input.game} 里玩了 ${input.minutes} 分钟、${input.rounds} 轮。`];
   if (events.length > 0) lines.push(`这轮发生：${events.join('；')}。`);
   lines.push(
-    `挑 1~3 条最值得记住的（${hint}）用 remember 写进长期记忆，用你自己的话说；` + '很普通的一天就少写或不写，别记流水。',
+    `挑 1~3 条最值得记住的（${hint}）用 remember 写进长期记忆，用我自己的话说；` + '很普通的一天就少写或不写，别记流水。',
   );
   lines.push(
-    `最后用一句话跟他说你${farewell}，用你自己的语气` + '（别用「时间到了」「续玩次数用完了」这种系统措辞，也别报轮数）。',
+    `最后用一句话跟他说我${farewell}，用我自己的语气` + '（别用「时间到了」「续玩次数用完了」这种系统措辞，也别报轮数）。',
   );
   return lines.join('\n');
 }

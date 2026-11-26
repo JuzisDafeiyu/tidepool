@@ -82,7 +82,7 @@ export function buildDueBlock(input) {
 
   if (entries.length === 0) return { text: '', usedFollowUpKeys: [] };
 
-  const header = '【到点的事】（你自己记的，不是他说的；提不提、怎么提由你）';
+  const header = '【到点的事】（我自己记的，不是他说的；提不提、怎么提由我）';
   const lines = [];
 
   for (const entry of entries) {

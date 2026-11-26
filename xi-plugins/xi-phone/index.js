@@ -707,7 +707,7 @@ export function apply(ctx, config) {
     } else if (intent === 'back') {
       if (playSession.isPhoneBusy(key) || playSession.isPlaying(key)) {
         runtime.requestBack(key, 1);
-        runtime.pushHint(key, `他让你退回上一步：「${text.trim().slice(0, 60)}」`);
+        runtime.pushHint(key, `他让我退回上一步：「${text.trim().slice(0, 60)}」`);
       }
     }
 
@@ -777,17 +777,17 @@ export function apply(ctx, config) {
       const hits = (stopHits.get(turn.sessionId) ?? 0) + 1;
       stopHits.set(turn.sessionId, hits);
       return hits > 1
-        ? '【停手】他已经让你停了。不再调用任何手机工具，这一轮到此为止。'
-        : '【已停下】他刚让你停手，这一步不执行。回一句「好，放下了」就结束，不要再动手机。';
+        ? '【停手】他已经让我停了。不再调用任何手机工具，这一轮到此为止。'
+        : '【已停下】他刚让我停手，这一步不执行。回一句「好，放下了」就结束，不要再动手机。';
     }
 
     // 被挂起（他插话）：立刻暂停手机，先把手上的事放下
     if (playSession.isPauseRequested(turn.sessionId)) {
       if (playSession.pauseReason(turn.sessionId) === 'program') {
-        return '【先停下】是程序要处理一条后台结果，不是他在跟你说话。手机先停，这一轮别调用任何手机工具。';
+        return '【先停下】是程序要处理一条后台结果，不是他在跟我说话。手机先停，这一轮别调用任何手机工具。';
       }
       return (
-        '【先回话】他正在跟你说话，手机先停下。' +
+        '【先回话】他正在跟我说话，手机先停下。' +
         '这一轮只用文字回他，不要调用任何手机工具，也不用说手机上的进度。'
       );
     }
@@ -801,7 +801,7 @@ export function apply(ctx, config) {
       });
       if (!allowed) {
         return (
-          '【先别玩】他刚让你停过，或者手机上还有事没结束，现在不能自己刷。' +
+          '【先别玩】他刚让我停过，或者手机上还有事没结束，现在不能自己刷。' +
           '直接回他一句，不要动手机。'
         );
       }
@@ -813,7 +813,7 @@ export function apply(ctx, config) {
     const maxMs = phoneCfg.playMaxMs;
     if (playSession.isPlaying(turn.sessionId) && maxMs > 0 && playSession.playingForMs(turn.sessionId) >= maxMs) {
       return (
-        '【该收手了】你这次已经玩了很久，到时间了。别再操作手机，' +
+        '【该收手了】我这次已经玩了很久，到时间了。别再操作手机，' +
         '说一句「不玩了」或者把手上最后看到的东西说给他听，然后结束。'
       );
     }
@@ -849,7 +849,7 @@ export function apply(ctx, config) {
     registerTool({
       name: 'phone_screen',
       description:
-        '看一眼手机当前屏幕：返回前台应用、可交互元素（编号 + 坐标）和截图。只给你自己看，不会发到他那边——要让他看到这张图用 phone_show。页面在播视频/动画时会排除视频块后比较两次元素快照；拿不到树时用上一次的元素树降级（结果里会注明）。操作手机前先用它看清楚界面。',
+        '看一眼手机当前屏幕：返回前台应用、可交互元素（编号 + 坐标）和截图。只给我自己看，不会发到他那边——要让他看到这张图用 phone_show。页面在播视频/动画时会排除视频块后比较两次元素快照；拿不到树时用上一次的元素树降级（结果里会注明）。操作手机前先用它看清楚界面。',
       parameters: { type: 'object', properties: {} },
       output: textOutput,
       async execute(_args, exec) {
@@ -874,7 +874,7 @@ export function apply(ctx, config) {
     registerTool({
       name: 'phone_act',
       description:
-        '在手机上执行一个动作（点击 / 长按 / 滑动 / 输入 / 按键 / 打开应用 / 等待 / back 退回上一步）。执行完会返回这一步的结果和操作后的屏幕，由你决定下一步。一次只做一个动作。发送 / 发布 / 删除 / 支付这类不可逆动作要标 risk=true。',
+        '在手机上执行一个动作（点击 / 长按 / 滑动 / 输入 / 按键 / 打开应用 / 等待 / back 退回上一步）。执行完会返回这一步的结果和操作后的屏幕，由我决定下一步。一次只做一个动作。发送 / 发布 / 删除 / 支付这类不可逆动作要标 risk=true。',
       parameters: {
         type: 'object',
         properties: {
@@ -912,7 +912,7 @@ export function apply(ctx, config) {
           force: {
             type: 'boolean',
             description:
-              '只有「【看过了】」拦下来、并且你确认是标题被截断认错了（其实没看过这条）时才填 true；想连着点同一屏的几条不算理由，别用它绕规矩',
+              '只有「【看过了】」拦下来、并且我确认是标题被截断认错了（其实没看过这条）时才填 true；想连着点同一屏的几条不算理由，别用它绕规矩',
           },
         },
         required: ['action'],
@@ -928,7 +928,7 @@ export function apply(ctx, config) {
         if (!turn.isGroup && teaching.isTeaching(turn.sessionId)) {
           if (!teaching.takeStepPermission(turn.sessionId)) {
             return (
-              '【教学模式】他正在一步一步教你，这一步先别动手：' +
+              '【教学模式】他正在一步一步教我，这一步先别动手：' +
               '用 phone_ask 问一句「下一步该干什么」，等他回答再操作。'
             );
           }
@@ -982,7 +982,7 @@ export function apply(ctx, config) {
               replyTarget = targetFingerprint(before.screen, (pkg) => social.platformOf(pkg));
               if (replyTarget && (await replied.hasReplied(replyTarget)) && input.again !== true) {
                 return (
-                  '【这条回过了】24 小时内你已经回过这条消息一次。\n' +
+                  '【这条回过了】24 小时内我已经回过这条消息一次。\n' +
                   '真想再说一句，就带 again=true 再发这一步；不想重复就返回列表换下一条。'
                 );
               }
@@ -1019,9 +1019,9 @@ export function apply(ctx, config) {
 
                 if (sentText.trim()) {
                   shareNudge =
-                    '（你刚发出去一条（评论/回复/动态）。要不要顺手把这条分享给他？' +
-                    '可以用 phone_show 发张截图、phone_clip 录几秒，或者直接在回他的话里提一句你回了什么；' +
-                    '不想分享就接着玩，发不发都由你定。）';
+                    '（我刚发出去一条（评论/回复/动态）。要不要顺手把这条分享给他？' +
+                    '可以用 phone_show 发张截图、phone_clip 录几秒，或者直接在回他的话里提一句我回了什么；' +
+                    '不想分享就接着玩，发不发都由我定。）';
                 }
               }
 
@@ -1060,7 +1060,7 @@ export function apply(ctx, config) {
       name: 'phone_browse_log',
       description:
         '查今天在手机 b 站 / 小黑盒上真点开看过的帖子 / 视频（标题 + 多久之前）。' +
-        '他问「刚刚看了哪些帖子」、或你自己记不清时用它；只扫标题没点进去的不算，查不到就照实说。',
+        '他问「刚刚看了哪些帖子」、或我自己记不清时用它；只扫标题没点进去的不算，查不到就照实说。',
       parameters: {
         type: 'object',
         properties: {
@@ -1091,8 +1091,8 @@ export function apply(ctx, config) {
     registerTool({
       name: 'phone_sent_log',
       description:
-        '查今天你自己在手机里真发出去过什么：评论 / 回复 / 动态的**原文** + 在哪一页发的 + 什么时候。' +
-        '他问「你刚回了什么」「为什么发那句话」、或你自己想不起发过啥时用它；查不到就照实说，别编。' +
+        '查今天我自己在手机里真发出去过什么：评论 / 回复 / 动态的**原文** + 在哪一页发的 + 什么时候。' +
+        '他问「你刚回了什么」「为什么发那句话」、或我自己想不起发过啥时用它；查不到就照实说，别编。' +
         '只记发送 / 发布 / 提交这类动作，浏览和点赞不在里面。',
       parameters: {
         type: 'object',
@@ -1111,13 +1111,13 @@ export function apply(ctx, config) {
 
         if (lines.length === 0) {
           return (
-            '这段时间没记到你真发出去过什么（点赞、只看不发的都不算）。\n' +
+            '这段时间没记到我真发出去过什么（点赞、只看不发的都不算）。\n' +
             '别编内容：照实说「没记到」或「记不清了」就行。'
           );
         }
 
         return [
-          '你真发出去过的（都是你自己发的，原文在下面）：',
+          '我真发出去过的（都是我自己发的，原文在下面）：',
           ...lines,
           '',
           '（只记发送 / 发布 / 提交这类动作；发出去就撤不回。）',
@@ -1130,7 +1130,7 @@ export function apply(ctx, config) {
       name: 'phone_save_image',
       description:
         '把一张图存进手机相册（发帖 / 发动态时选图用）。source=screenshot 取当前屏幕截图。' +
-        '只负责送进相册，配不配图、配哪张由你自己决定。',
+        '只负责送进相册，配不配图、配哪张由我自己决定。',
       parameters: {
         type: 'object',
         properties: {
@@ -1181,7 +1181,7 @@ export function apply(ctx, config) {
       registerTool({
         name: 'phone_ask',
         description:
-          '把当前屏幕截图发给他并问一句，然后等他回答。看不懂界面、不确定该点哪儿、怕点错时用；回答会作为工具结果返回，你按回答继续操作。',
+          '把当前屏幕截图发给他并问一句，然后等他回答。看不懂界面、不确定该点哪儿、怕点错时用；回答会作为工具结果返回，我按回答继续操作。',
         parameters: {
           type: 'object',
           properties: {
@@ -1202,18 +1202,18 @@ export function apply(ctx, config) {
 
               if (!answer) {
                 if (playSession.isPhoneStopped(turn.sessionId)) {
-                  return '【已停下】他刚让你停手（不玩了 / 关手机），别再操作手机，直接回他一句。';
+                  return '【已停下】他刚让我停手（不玩了 / 关手机），别再操作手机，直接回他一句。';
                 }
                 return teaching.isTeaching(turn.sessionId)
                   ? '【没等到回答】他暂时没回。教学模式里先别自己点，把屏幕上看到的情况告诉他，等他回来再说。'
-                  : '【没等到回答】他暂时没回。你可以先按最稳妥的方式继续，或者停在这里，把情况告诉他。';
+                  : '【没等到回答】他暂时没回。我可以先按最稳妥的方式继续，或者停在这里，把情况告诉他。';
               }
 
               const signal = teaching.apply(turn.sessionId, answer);
               if (signal === 'stop') {
                 return (
                   `【他的回答】${answer}\n\n` +
-                  '【教学模式已退出】他说不用再一步一步问了。接下来你可以自己连着操作，不用每次先问他。'
+                  '【教学模式已退出】他说不用再一步一步问了。接下来我可以自己连着操作，不用每次先问他。'
                 );
               }
               if (signal === 'start') {
@@ -1256,7 +1256,7 @@ export function apply(ctx, config) {
             // 不是 QQ 私聊（dsh UI 会话）：落盘，告诉他文件在哪
             if (!turn.qq) {
               const file = await saveShot(buffer);
-              return `截图已经存到 ${file}，你可以直接打开看。`;
+              return `截图已经存到 ${file}，我可以直接打开看。`;
             }
 
             if (core?.dryRun !== false) {
@@ -1297,7 +1297,7 @@ export function apply(ctx, config) {
 
             if (!turn.qq) {
               const file = await saveClip(clip);
-              return `录好了，已经存到 ${file}，你可以直接打开看。`;
+              return `录好了，已经存到 ${file}，我可以直接打开看。`;
             }
             if (core?.dryRun !== false) {
               const file = await saveClip(clip);
@@ -1351,7 +1351,7 @@ export function apply(ctx, config) {
       if (notes.length > 0) {
         parts.push(
           `【刚传来的结果】\n${notes.join('\n\n')}\n` +
-            '（这不是他发的消息，是后台结果。看完该怎么办你自己定。）',
+            '（这不是他发的消息，是后台结果。看完该怎么办我自己定。）',
         );
       }
 
@@ -1369,11 +1369,11 @@ export function apply(ctx, config) {
       }
 
       if (playSession.isPhoneStopped(sessionId)) {
-        parts.push('【立刻停手】他已经让你停了：不再调用任何手机工具，回一句就结束。');
+        parts.push('【立刻停手】他已经让我停了：不再调用任何手机工具，回一句就结束。');
       }
 
       const last = runtime.describeLastStep(sessionId);
-      if (last) parts.push(`【你刚才在手机上】${last}`);
+      if (last) parts.push(`【我刚才在手机上】${last}`);
 
       if (parts.length === 0) return decision;
 
@@ -1577,7 +1577,7 @@ export function apply(ctx, config) {
       if (playSession.isPlaying(key)) {
         const minutes = Math.max(1, Math.round(playSession.playingForMs(key) / 60_000));
         const last = runtime.describeLastStep(key);
-        lines.push(`【你自己在玩】（已经 ${minutes} 分钟${last ? `；${last}` : ''}）`);
+        lines.push(`【我自己在玩】（已经 ${minutes} 分钟${last ? `；${last}` : ''}）`);
       } else if (playSession.isPhoneBusy(key)) {
         const last = runtime.describeLastStep(key);
         lines.push(`【手上有手机上的活】（${last || '正在做'}）`);

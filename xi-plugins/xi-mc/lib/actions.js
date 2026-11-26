@@ -1352,7 +1352,7 @@ export class McActions {
           if (near) {
             const existing = bot.blockAt(new mods.Vec3(near.x, near.y, near.z));
             if (existing && existing.name === blockName) {
-              return `你 64 格内已经有一个${this.notes.label(blockName)}在 ${near.x}, ${near.y}, ${near.z}，不用再放；要用就走过去 / mc_use。真想再放一个就传 force=true。`;
+              return `我 64 格内已经有一个${this.notes.label(blockName)}在 ${near.x}, ${near.y}, ${near.z}，不用再放；要用就走过去 / mc_use。真想再放一个就传 force=true。`;
             }
             this.notes.forgetStation(note, near);
             await this.notes.save(note);
@@ -1421,7 +1421,7 @@ export class McActions {
       const done = await this.placeAt(spot.x, spot.y, spot.z);
       if (done) {
         await this.syncInventory(bot);
-        return `放了 ${blockName} 在 ${spot.x}, ${spot.y}, ${spot.z}（就在你脚边）`;
+        return `放了 ${blockName} 在 ${spot.x}, ${spot.y}, ${spot.z}（就在我脚边）`;
       }
       tried.push(`${spot.x},${spot.y},${spot.z}=空但没依托/够不着`);
     }

@@ -38,7 +38,7 @@ export function createMcWorldTools(options) {
      * 不查这个标记的话，这一轮剩下的几步还会照打。 */
     if (isPlayStopped(options?.stopFile ?? options?.cfg?.stopFile)) return '他刚说别玩了，这就停。要接着玩他说一声。';
 
-    if (turn.isGroup) return '游戏只在我和你的私聊里玩，群里我不上号。';
+    if (turn.isGroup) return '游戏只在我和他的私聊里玩，群里我不上号。';
     /*
      * 20261117 橘子：「你自己动吧，怎么什么事情都要我允许……你想干啥干啥」。
      * 原先只有「他本人说话那一轮」放行，她自己待着那轮（`speakerQq = 0`）会被拒，
@@ -147,7 +147,7 @@ export function createMcWorldTools(options) {
     tool({
       name: 'mc_join',
       description:
-        '进 Minecraft 服务器（默认连配置里那个）。成功后会告诉你坐标、血量、背包、附近有什么。已经在游戏里时只回报当前状态。',
+        '进 Minecraft 服务器（默认连配置里那个）。成功后会告诉我坐标、血量、背包、附近有什么。已经在游戏里时只回报当前状态。',
       parameters: {
         type: 'object',
         properties: {
@@ -189,7 +189,7 @@ export function createMcWorldTools(options) {
         if (notes) {
           try {
             const brief = notes.brief(await notes.load(world));
-            if (brief) text += `\n\n--- 你自己的笔记 ---\n${brief}`;
+            if (brief) text += `\n\n--- 我自己的笔记 ---\n${brief}`;
           } catch {
             // 笔记坏了不影响看世界
           }
@@ -237,7 +237,7 @@ export function createMcWorldTools(options) {
     tool({
       name: 'mc_goto',
       description:
-        '走到游戏里某个坐标（自动寻路；路上挡着的方块会被拆掉、需要时自己垫方块）。走不到会如实说卡在哪，不要重复硬试。目标格是实心方块时，默认算「站到它顶上」，返回里会讲明你站在哪块方块的上面。',
+        '走到游戏里某个坐标（自动寻路；路上挡着的方块会被拆掉、需要时自己垫方块）。走不到会如实说卡在哪，不要重复硬试。目标格是实心方块时，默认算「站到它顶上」，返回里会讲明我站在哪块方块的上面。',
       parameters: {
         type: 'object',
         properties: {
@@ -502,7 +502,7 @@ export function createMcWorldTools(options) {
 
     tool({
       name: 'mc_attack',
-      description: '打最近的怪（不打他）。也可以指定名字只打某一种。只挥一下，打完会报目标还剩多少血；要不要继续打、要不要跑由你判断。',
+      description: '打最近的怪（不打他）。也可以指定名字只打某一种。只挥一下，打完会报目标还剩多少血；要不要继续打、要不要跑由我判断。',
       parameters: {
         type: 'object',
         properties: {
@@ -525,7 +525,7 @@ export function createMcWorldTools(options) {
     tool({
       name: 'mc_chest',
       description:
-        '开箱子/木桶：看里面有什么、拿东西出来、放东西进去。拿他箱子里的东西说一声就行，不用先问。不给坐标就用你笔记里自己放过的最近那个箱子/木桶（64 格内）。',
+        '开箱子/木桶：看里面有什么、拿东西出来、放东西进去。拿他箱子里的东西说一声就行，不用先问。不给坐标就用我笔记里自己放过的最近那个箱子/木桶（64 格内）。',
       parameters: {
         type: 'object',
         properties: {
@@ -554,7 +554,7 @@ export function createMcWorldTools(options) {
     tool({
       name: 'mc_smelt',
       description:
-        '用熔炉烧东西：铁矿石→铁锭、金矿石→金锭、铜矿石→铜锭、沙子→玻璃、生肉→熟肉。燃料默认先烧木板 / 原木 / 木棍，煤和木炭留到最后。开炉会先把上一炉残留清出来单独报，只统计这一炉的产物；附近 8 格没有熔炉会翻笔记走 64 格内你放过的那个。',
+        '用熔炉烧东西：铁矿石→铁锭、金矿石→金锭、铜矿石→铜锭、沙子→玻璃、生肉→熟肉。燃料默认先烧木板 / 原木 / 木棍，煤和木炭留到最后。开炉会先把上一炉残留清出来单独报，只统计这一炉的产物；附近 8 格没有熔炉会翻笔记走 64 格内我放过的那个。',
       parameters: {
         type: 'object',
         properties: {
@@ -835,7 +835,7 @@ export function createMcWorldTools(options) {
     tool({
       name: 'mc_note',
       description:
-        '记你自己的游戏笔记：目标（想做什么）、家在哪、地标（菜地/矿洞/要塞）、里程碑、这一轮干了什么。action=show 看一眼现在的笔记。每次 mc_look 都会自动带上，所以目标要写清楚。',
+        '记我自己的游戏笔记：目标（想做什么）、家在哪、地标（菜地/矿洞/要塞）、里程碑、这一轮干了什么。action=show 看一眼现在的笔记。每次 mc_look 都会自动带上，所以目标要写清楚。',
       parameters: {
         type: 'object',
         properties: {

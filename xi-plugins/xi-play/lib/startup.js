@@ -23,17 +23,17 @@ export function restartSentence(restart) {
 
   switch (source) {
     case 'self-update':
-      return '你刚改完代码，重启生效了。';
+      return '我刚改完代码，重启生效了。';
     case 'crash':
-      return '刚才崩了一下，系统把你拉起来了。';
+      return '刚才崩了一下，系统把我拉起来了。';
     case 'manual':
-      return '他把你重启了。';
+      return '他把我重启了。';
     case 'signal':
-      return '进程被停了一下，现在你又起来了。';
+      return '进程被停了一下，现在我又起来了。';
     case 'unknown':
-      return '上次为什么重启没记下来，反正你现在醒了。';
+      return '上次为什么重启没记下来，反正我现在醒了。';
     default:
-      return reason && reason !== '手动重启' ? `上次是这么停的：${reason}。` : '你刚重启过。';
+      return reason && reason !== '手动重启' ? `上次是这么停的：${reason}。` : '我刚重启过。';
   }
 }
 
@@ -60,9 +60,9 @@ export function downtimeNotice(downMinutes, now) {
     fact = '现在是半夜，他也睡了。';
   } else {
     // 周末、或工作日白天（不该开机却开了）→ 不猜
-    fact = '你隔了一阵才回来。';
+    fact = '我隔了一阵才回来。';
   }
-  return `【你刚醒】${fact}`;
+  return `【我刚醒】${fact}`;
 }
 
 /**
@@ -76,19 +76,19 @@ export function buildStartupNotice(input, now = new Date()) {
   /** @type {string[]} */
   const blocks = [];
 
-  if (input.restart) blocks.push(`【你重启了】${restartSentence(input.restart)}`);
+  if (input.restart) blocks.push(`【我重启了】${restartSentence(input.restart)}`);
 
   const downtime = downtimeNotice(input.downtimeMinutes, now);
   if (downtime) blocks.push(downtime);
 
   const doing = [input.play, input.task].filter((item) => Boolean(item && String(item).trim()));
-  if (doing.length > 0) blocks.push(`【你刚才在做】\n${doing.join('\n')}`);
+  if (doing.length > 0) blocks.push(`【我刚才在做】\n${doing.join('\n')}`);
 
   if (input.todo && input.todo.trim()) blocks.push(`【还没做的】\n${input.todo.trim()}`);
 
   if (blocks.length === 0) return '';
 
-  blocks.push('醒过来别急着汇报：这些你心里有数就行，接着做还是放下由你定；他问起再说。');
+  blocks.push('醒过来别急着汇报：这些我心里有数就行，接着做还是放下由我定；他问起再说。');
   return blocks.join('\n\n');
 }
 

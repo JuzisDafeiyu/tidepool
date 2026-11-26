@@ -140,7 +140,7 @@ export function renderLook(state, chats = [], now = Date.now()) {
   const where = player?.location ? `·${player.location}` : '';
   if (when || where) lines.push(`【${when}${where}】`);
 
-  const pos = player ? `你站在 (${player.tileX}, ${player.tileY})` : '';
+  const pos = player ? `我站在 (${player.tileX}, ${player.tileY})` : '';
   const money = player && typeof player.money === 'number' ? `${Math.round(player.money)} 金` : '';
   const facts = [pos, staminaText(state), money].filter(Boolean).join('，');
   if (facts) lines.push(facts);

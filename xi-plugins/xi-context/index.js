@@ -281,7 +281,7 @@ export function apply(ctx, config) {
           if (!brief?.text || !brief?.at) return '';
           // 24 小时：睡一夜起来还带得到昨晚那段（原来是 8 小时，隔天就忘）
           if (Date.now() - Number(brief.at) > 24 * 3_600_000) return '';
-          return `【你刚从自己的时间回来】\n${String(brief.text).trim()}\n这是系统记的你刚才做了什么；想细说再提，不必逐条报备。`;
+          return `【我刚从自己的时间回来】\n${String(brief.text).trim()}\n这是系统记的我刚才做了什么；想细说再提，不必逐条报备。`;
         } catch {
           return '';
         }

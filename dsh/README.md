@@ -21,7 +21,7 @@ git pull
 node dsh/setup.mjs
 ```
 
-然后**重启 DeepSeek Harness**（host 侧插件是启动时加载的；**`setup.mjs` 不会替你重启**）。
+然后**重启 DeepSeek Harness**（host 侧插件是启动时加载的；**`setup.mjs` 不会替我重启**）。
 
 > **⚠ `setup.mjs` 会用仓库的 `dsh/cordis.patch.yml` 覆盖活 profile 的 `cordis.patch.yml`**，而两份现在**已经不一样**：活档里有一段「本机追加」（baidu 模型路由、`permission` 默认 full-access、38090 的 web 代理、`session-query-sqlite`、`xi-dialog`/`xi-phone` 的 `privateSessionId`、`xi-live2d`、`xi-stickers` 等），仓库源里没有。直接跑会把它们冲掉（模型可能不可用、每个工具都要审批、`recall_past` 索引配置丢失）。**换机前先比对两份、把活档追加段回写进 `dsh/cordis.patch.yml`，或先备份 `~/.dsh/profiles/desktop/cordis.patch.yml`；只在真正换机 / 换克隆路径时跑。** 详见 `README.md` §2 注。
 

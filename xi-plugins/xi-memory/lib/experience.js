@@ -211,7 +211,7 @@ export function createExperienceStore(dir, logger = {}) {
       for (const [slot, dates] of slots) {
         if (dates.size < 3 || habits.length >= 3) continue;
         const [kind, period] = slot.split('|');
-        habits.push(`你最近常在${period}${KIND_LABELS[kind] ?? '做点什么'}`);
+        habits.push(`我最近常在${period}${KIND_LABELS[kind] ?? '做点什么'}`);
       }
 
       return {
@@ -292,7 +292,7 @@ export function formatExperienceLines(rows, options = {}) {
  */
 export function formatRecentDays(summary, now = new Date()) {
   if (!summary || summary.total === 0) return '';
-  const lines = ['【你最近的日子】（你自己过的，不是任务）'];
+  const lines = ['【我最近的日子】（我自己过的，不是任务）'];
 
   const parts = summary.byKind
     .map(([kind, count]) => `${KIND_LABELS[kind] ?? '做点什么'} ${count} ${KIND_UNITS[kind] ?? '次'}`)
@@ -346,9 +346,9 @@ export function formatWeeklyNudge(summary, options = {}) {
   if (parts.length > 0) lines.push(`- 这 ${summary.days} 天：${parts.join('，')}`);
   const habit = Array.isArray(summary.habits) ? summary.habits[0] : '';
   if (habit) lines.push(`- ${habit}`);
-  lines.push('- 想不想在你自己本子上写两句「这周我…」？不想写就接着待着，没人规定要复盘');
+  lines.push('- 想不想在我自己本子上写两句「这周我…」？不想写就接着待着，没人规定要复盘');
   if (options.memoryWritable !== false) {
-    lines.push('- 如果有一件事你越来越确定，也可以记成「我的想法」');
+    lines.push('- 如果有一件事我越来越确定，也可以记成「我的想法」');
   }
   lines.push('）');
   return lines.join('\n');

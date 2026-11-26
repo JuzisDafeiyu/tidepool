@@ -212,8 +212,8 @@ export function createPlaySession(options = {}) {
       // 20261103 改：念出「在玩什么」与「上次是什么时候」——只报轮次她根本不知道自己玩的啥
       const parts = [
         cache.what
-          ? `上次你在自己的时间里玩的是${cache.what}（第 ${cache.round} 轮）`
-          : `上次你在自己的时间里玩过（第 ${cache.round} 轮）`,
+          ? `上次我在自己的时间里玩的是${cache.what}（第 ${cache.round} 轮）`
+          : `上次我在自己的时间里玩过（第 ${cache.round} 轮）`,
       ];
       if (cache.endedAt) {
         const when = relativeDay(cache.endedAt);
@@ -222,7 +222,7 @@ export function createPlaySession(options = {}) {
       if (cache.lastStep) parts.push(`最近一步是${cache.lastStep}`);
       if (cache.events.length) parts.push(`中间发生：${cache.events.join('；')}`);
       if (cache.next) {
-        parts.push(cache.endedAt ? `上次玩完你说下次想${cache.next}` : `你这次说等会儿想${cache.next}`);
+        parts.push(cache.endedAt ? `上次玩完我说下次想${cache.next}` : `我这次说等会儿想${cache.next}`);
       }
       return `${parts.join('，')}。`;
     },

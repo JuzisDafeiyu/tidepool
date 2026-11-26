@@ -263,7 +263,7 @@ export class PreferenceStore {
     }
     if (lines.length === 0) return '';
 
-    return `【你的喜好】（这些是你自己攒下来的印象，只是你记得的事，不是任务，也没有配额）\n${lines.join('\n')}`;
+    return `【我的喜好】（这些是我自己攒下来的印象，只是我记得的事，不是任务，也没有配额）\n${lines.join('\n')}`;
   }
 
   /** 某一类里分数最高的 n 条（「照自己的喜好挑」用） */

@@ -47,7 +47,7 @@ winget install Microsoft.DotNet.SDK.6
 # 2. 确认版本 ≥ 6
 dotnet --version
 
-# 3. 编译（GamePath 指向你的游戏目录）
+# 3. 编译（GamePath 指向我的游戏目录）
 cd stardew-mod\XiStardewBridge
 dotnet build -c Release -p:GamePath="E:\steam\steamapps\common\Stardew Valley"
 ```

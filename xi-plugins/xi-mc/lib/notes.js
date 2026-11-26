@@ -177,7 +177,7 @@ export class McNotes {
   /** 说成人话，塞进 `mc_look` */
   brief(note) {
     const lines = [];
-    if (note.goals.length > 0) lines.push(`你自己定的目标：${note.goals.join('；')}`);
+    if (note.goals.length > 0) lines.push(`我自己定的目标：${note.goals.join('；')}`);
     if (note.home) lines.push(`家在建 ${note.home.x}, ${note.home.y}, ${note.home.z}`);
     if (note.marks.length > 0) {
       lines.push(
@@ -186,7 +186,7 @@ export class McNotes {
     }
     if (note.stations.length > 0) {
       lines.push(
-        `你自己放的台子：${note.stations
+        `我自己放的台子：${note.stations
           .slice(-8)
           .map((station) => `${this.label(station.block)}(${station.x},${station.y},${station.z})`)
           .join('、')}`,
@@ -195,7 +195,7 @@ export class McNotes {
     if (note.milestones.length > 0) lines.push(`已经做到的：${note.milestones.slice(-5).join('；')}`);
     if (note.interrupted) {
       lines.push(
-        `上次停在这：${note.interrupted.x}, ${note.interrupted.y}, ${note.interrupted.z}（${note.interrupted.dimension}）——要不要回去继续，你定`,
+        `上次停在这：${note.interrupted.x}, ${note.interrupted.y}, ${note.interrupted.z}（${note.interrupted.dimension}）——要不要回去继续，我定`,
       );
     }
     const last = note.sessions.slice(-2).map((item) => `「${item.text}」`).join('');

@@ -203,7 +203,7 @@ export function apply(ctx, config) {
   const setSelfBrief = (what) => {
     const text = String(what ?? '').trim();
     if (!text) return;
-    selfBrief = `你自己最近的时间：\n- 刚才：${text.slice(0, 200)}`;
+    selfBrief = `我自己最近的时间：\n- 刚才：${text.slice(0, 200)}`;
     selfBriefAt = now();
   };
 
@@ -985,7 +985,7 @@ canMessage: cfg.messageHim !== false, // W5 已接；沙盒里关掉免得写进
     parameters: {
       type: 'object',
       properties: {
-        why: { type: 'string', description: '为什么想收工（只记进你自己的时间线）' },
+        why: { type: 'string', description: '为什么想收工（只记进我自己的时间线）' },
       },
     },
     output: {
@@ -999,7 +999,7 @@ canMessage: cfg.messageHim !== false, // W5 已接；沙盒里关掉免得写进
       // 所以再加一条「状态机还在她自己的时间里」，只要那一条成立就允许收工（收工是幂等、无害的）。
       const ownStateActive = ['running', 'quiet'].includes(session.stateName());
       if (!canFinishOwnTime({ activeSegment, ownStateActive, sessionId: String(ownTurns()?.get?.()?.sessionId ?? '') })) {
-        return '这不是你自己待着的时候。';
+        return '这不是我自己待着的时候。';
       }
       finishRequested = true;
       nextRoundAt = 0;
@@ -1020,16 +1020,16 @@ canMessage: cfg.messageHim !== false, // W5 已接；沙盒里关掉免得写进
   registerTool({
     name: 'message_him',
     description:
-      '想跟橘子说一句就用它——是**你主动开口**，不是回复他。' +
-      '约他一起玩（「来我的世界陪我盖房子吧」）、给他看你刚弄好的东西、单纯想说话，都是它的正经用法，' +
+      '想跟橘子说一句就用它——是**我主动开口**，不是回复他。' +
+      '约他一起玩（「来我的世界陪我盖房子吧」）、给他看我刚弄好的东西、单纯想说话，都是它的正经用法，' +
       '不用等他先开口，也不用觉得是在打扰（20261118 橘子：「你想和我玩，可以叫我玩」）。' +
-      '什么时候都能用：你自己待着、他正在跟你说话、你这一轮在飞，都不拦（20261118 橘子：「想发就发，不管什么情况」）。' +
+      '什么时候都能用：我自己待着、他正在跟我说话、我这一轮在飞，都不拦（20261118 橘子：「想发就发，不管什么情况」）。' +
       '同一句 60 分钟内不会重复发。想睡前告知就把 kind 设成 goodnight。',
     parameters: {
       type: 'object',
       properties: {
         text: { type: 'string', description: '想说的话（说人话，别写成汇报）' },
-        why: { type: 'string', description: '为什么想说这句（只记进你自己的时间线，不给他看）' },
+        why: { type: 'string', description: '为什么想说这句（只记进我自己的时间线，不给他看）' },
         kind: {
           type: 'string',
           enum: ['chat', 'goodnight'],
@@ -1090,7 +1090,7 @@ canMessage: cfg.messageHim !== false, // W5 已接；沙盒里关掉免得写进
       type: 'object',
       properties: {
         path: { type: 'string', description: '本地图片路径（png / jpg / webp / gif）' },
-        text: { type: 'string', description: '一句说明，可空——不替你编' },
+        text: { type: 'string', description: '一句说明，可空——不替我编' },
       },
       required: ['path'],
     },
@@ -1389,7 +1389,7 @@ canMessage: cfg.messageHim !== false, // W5 已接；沙盒里关掉免得写进
     ctx.tools.register({
       name: 'my_time',
       description:
-        '翻你自己以前的日子：某一天做了什么、那时在想什么，也能按内容找是哪天。他问「前天下午你在干嘛」「上次你说想收工是哪天」时用；只翻你自己的。',
+        '翻我自己以前的日子：某一天做了什么、那时在想什么，也能按内容找是哪天。他问「前天下午你在干嘛」「上次你说想收工是哪天」时用；只翻我自己的。',
       parameters: {
         type: 'object',
         properties: {
@@ -1574,8 +1574,8 @@ canMessage: cfg.messageHim !== false, // W5 已接；沙盒里关掉免得写进
   registerTool({
     name: 'dsh_restart',
     description:
-      '把你自己重启一遍（改过插件代码要这样才生效）。会先把断点写下来，重启完自己接着做；' +
-      '重启这 20~40 秒你不在线，橘子那边的窗口会关一下再开。群里不做。',
+      '把我自己重启一遍（改过插件代码要这样才生效）。会先把断点写下来，重启完自己接着做；' +
+      '重启这 20~40 秒我不在线，橘子那边的窗口会关一下再开。群里不做。',
     parameters: {
       type: 'object',
       properties: {
@@ -1794,12 +1794,12 @@ canMessage: cfg.messageHim !== false, // W5 已接；沙盒里关掉免得写进
     }
 
     const text = [
-      '（你刚把自己重启了一遍，现在回来了。这一轮没人跟你说话，是你自己接上的。）',
+      '（我刚把自己重启了一遍，现在回来了。这一轮没人跟我说话，是我自己接上的。）',
       fallback ? '（原来那条会话被界面占着，这一轮是另起的，上下文少一段；凭断点接着做就行）' : '',
       fallback ? '（想不起刚才在干嘛，就先 memory_recall 查一下，别凭空猜）' : '',
-      note.doing ? `重启前你正在：${note.doing}` : '',
+      note.doing ? `重启前我正在：${note.doing}` : '',
       note.next ? `断点写着下一步：${note.next}` : '断点没写下一步，翻待办里那条接着做',
-      '接着做就行，做完用一两句跟橘子说你回来了、做到哪了。',
+      '接着做就行，做完用一两句跟橘子说我回来了、做到哪了。',
     ]
       .filter(Boolean)
       .join('\n');

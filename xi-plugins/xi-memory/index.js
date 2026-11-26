@@ -1266,23 +1266,23 @@ export function apply(ctx, config) {
 
       const lines = [];
       if (facts.length) {
-        lines.push('【你本来就知道的事】');
+        lines.push('【我本来就知道的事】');
         lines.push(facts.slice(0, 10).join(''));
       }
       if (relation.length) {
-        lines.push('【你们之间的】（这些你一直记着，不用他再提醒）');
+        lines.push('【我们之间的】（这些我一直记着，不用他再提醒）');
         for (const item of relation.slice(0, 8)) {
           const text = String(item.content ?? '').trim();
           if (text) lines.push(`- ${item.milestone ? '★ ' : ''}${text}`);
         }
       }
       if (opinions.length) {
-        lines.push('【你自己怎么想的】');
+        lines.push('【我自己怎么想的】');
         for (const item of opinions.slice(0, 5)) {
           const text = String(item.content ?? '').trim();
           if (text) lines.push(`- ${text}`);
         }
-        lines.push('（这些是你自己的看法，不是他说的；可以坚持，也可以改口）');
+        lines.push('（这些是我自己的看法，不是他说的；可以坚持，也可以改口）');
       }
       // 她自己的日子（群里不给：那是她的私事，也免得像在汇报）
       if (!group) {
@@ -1293,9 +1293,9 @@ export function apply(ctx, config) {
         lines.push(due); // 【到点的事】块（含 header，整块独立）
       }
       if (recent.length || (digest?.reinject?.length ?? 0) > 0) {
-        lines.push('【最近你们说的（原话）】');
+        lines.push('【最近我们说的（原话）】');
         for (const item of recent) {
-          const who = item.role === 'assistant' ? '你' : '他';
+          const who = item.role === 'assistant' ? '我' : '他';
           const text = item.text.replace(/\s+/g, ' ').slice(0, 100);
           if (!text) continue;
           lines.push(`${who}：${text}`);
@@ -1323,7 +1323,7 @@ export function apply(ctx, config) {
 
       const lines = [];
       if (profile.length) {
-        lines.push('【你记得关于他的事】');
+        lines.push('【我记得关于他的事】');
         for (const item of profile.slice(0, 8)) lines.push(`- ${item.key ? item.key + '：' : ''}${item.content}`);
       }
       if (recalled.length) {
@@ -1333,7 +1333,7 @@ export function apply(ctx, config) {
       if (recent.length) {
         lines.push('【最近说过的话（原话）】');
         for (const item of recent) {
-          const who = item.role === 'assistant' ? '你' : '他';
+          const who = item.role === 'assistant' ? '我' : '他';
           lines.push(`${who}：${item.text.replace(/\s+/g, ' ').slice(0, 120)}`);
         }
       }
