@@ -241,7 +241,7 @@ window.__ModuleLoader__.load({
         id: 'basic',
         label: '基础',
         hint: '地基与记忆',
-        plugins: ['xi-core', 'xi-memory', 'xi-tools-memory', 'xi-preset', 'xi-config-ui'],
+        plugins: ['xi-core', 'xi-soul', 'xi-memory', 'xi-tools-memory', 'xi-preset', 'xi-config-ui'],
       },
       {
         id: 'persona',

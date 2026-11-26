@@ -7,9 +7,18 @@
       config:
         # repoRoot 留空：xi-core 会从插件自身位置自动推导仓库根（换电脑/换路径都不用改）
         # 橘子 QQ：她主动找你 / 报失败时发这里；换号只改这一处
-        ownerQq: '100000001'
+        ownerQq: '316451729'
         dryRun: false   # 20261105 21:53 真发验 T10/V2/V5（验完回 true）
         logLevel: debug
+    # 宿主内核层（20261126 橘子点头「夺舍」）：之后到 dsh 的事件总线，
+    # 把 agent 循环 / 提示词拼装 / 工具执行 / 会话生命周期全接住。
+    # 第一版只观察不改行为（waterfall 一律透传）；高频事件默认不落盘。
+    - id: xi-soul
+      name: xi-soul
+      config:
+        enabled: true
+        recordEvents: true
+        verbose: false
     # 我的世界那只「同伴」的大脑（20261125）：连 Numen 模组开的 MCP 端点（127.0.0.1:8766/mcp），
     # 两个工具 numen_tools / numen_call；令牌与地址从仓库 .env 的 NUMEN_MCP_TOKEN / NUMEN_MCP_URL 读。
     # 没令牌就整个不注册，游戏没开也不吵（调用时报连不上而已）。
@@ -37,7 +46,7 @@
         # 连接参数都在插件配置里（不再走 .env）；换机 / 换号只改这里或插件页
         mongoUri: 'mongodb://127.0.0.1:27017'
         dbName: 'qq_bot'
-        ownerId: '100000001'
+        ownerId: '316451729'
     - id: xi-persona
       name: xi-persona
       config: {}

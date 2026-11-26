@@ -1640,7 +1640,15 @@ canMessage: cfg.messageHim !== false, // W5 已接；沙盒里关掉免得写进
     let sid = String(note.sessionId);
     const hisSid = sid;
     const selfSid = String(cfg.selfSessionId ?? '').trim();
-    const dedicated = selfSid !== '' && selfSid !== hisSid;
+    /*
+     * 20261127 修的坑：会话会自动换（跨月 / 70%），换过之后 id 带「:2026-11」这种月份后缀，
+     * 而 .env 里的 XI_SELF_SESSION_ID 还是不带后缀的基名。两边一比就判成「两条不同会话」，
+     * 续接于是跑到一条不存在的会话上去 —— 他那边的表现就是「重启后不续接对话了」。
+     * 底座相同就算同一条：配置忘跟着换，也不会再把它分出去。
+     */
+    const baseOf = (id) => String(id).replace(/:\d{4}-\d{2}$/, '');
+    const sameSession = (a, b) => a === b || (a !== '' && b !== '' && baseOf(a) === baseOf(b));
+    const dedicated = selfSid !== '' && !sameSession(selfSid, hisSid);
     if (dedicated) {
       sid = selfSid;
       log.info(`续接走专用会话 ${sid}（配置里填了 selfSessionId）`);

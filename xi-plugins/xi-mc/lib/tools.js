@@ -9,6 +9,7 @@
 import { formatSnapshot } from './session.js';
 import { isPlayStopped } from 'xi-play-stop';
 import { leaveSafely } from './safe-leave.js';
+import { runSteps, STEP_ACTIONS } from './batch.js';
 
 /**
  * @param {{worlds:any, server:any, session?:any, actions?:any, notes?:any, world?:string, logger:any, turns?:any, ownerQq?:number|null,
@@ -829,6 +830,102 @@ export function createMcWorldTools(options) {
         }
       },
     });
+
+    /*
+     * mc_do：一次调用连着做完一串动作（抄自 minecraft-numen 的「一次跑几十步」那条思路）。
+     * 不走 tool() 那个 helper —— 批量的总时长得比单步的 180 秒长。
+     */
+    disposers.push(
+      options.register({
+        name: 'mc_do',
+        description:
+          '一次给一串动作，连着做完再回话——省得一步一个来回。每步是 {action, 参数}，按顺序执行；默认哪一步没成就停下（onError=continue 就跳过接着做）。适合「先挖 8 个石头、顺手捡东西、回来路上插一根火把」这种连着几步的小活；超过 24 步就拆两次说。要中途看情况再决定的地方别用它——自己做完一步 mc_look 看一眼再说。',
+        parameters: {
+          type: 'object',
+          properties: {
+            steps: {
+              type: 'array',
+              minItems: 1,
+              maxItems: 24,
+              description: '按顺序要做的动作',
+              items: {
+                type: 'object',
+                properties: {
+                  action: {
+                    type: 'string',
+                    enum: STEP_ACTIONS,
+                    description: '动作名（跟单个工具去掉 mc_ 前缀一样：goto / mine / craft …）',
+                  },
+                  times: { type: 'integer', minimum: 1, maximum: 16, description: '这一步连着做几次，默认 1' },
+                  x: { type: 'integer' },
+                  y: { type: 'integer' },
+                  z: { type: 'integer' },
+                  range: { type: 'number' },
+                  dig: { type: 'boolean' },
+                  block: { type: 'string' },
+                  item: { type: 'string' },
+                  count: { type: 'integer' },
+                  length: { type: 'integer' },
+                  limit: { type: 'integer' },
+                  force: { type: 'boolean' },
+                  direction: { type: 'string', enum: ['north', 'south', 'east', 'west'] },
+                  kind: { type: 'string', enum: ['till', 'plant', 'harvest'], description: 'farm 的子动作' },
+                  animal: { type: 'string' },
+                  target: { type: 'string' },
+                  from: {
+                    type: 'object',
+                    properties: { x: { type: 'integer' }, y: { type: 'integer' }, z: { type: 'integer' } },
+                    required: ['x', 'y', 'z'],
+                    additionalProperties: false,
+                  },
+                  to: {
+                    type: 'object',
+                    properties: { x: { type: 'integer' }, y: { type: 'integer' }, z: { type: 'integer' } },
+                    required: ['x', 'y', 'z'],
+                    additionalProperties: false,
+                  },
+                },
+                required: ['action'],
+                additionalProperties: true,
+              },
+            },
+            onError: {
+              type: 'string',
+              enum: ['stop', 'continue'],
+              description: '某一步没成怎么办：stop 停下（默认）/ continue 跳过接着做',
+            },
+            budgetMs: {
+              type: 'number',
+              minimum: 5000,
+              maximum: 600000,
+              description: '这一串最多花多少毫秒，默认 240000（4 分钟）',
+            },
+          },
+          required: ['steps'],
+          additionalProperties: false,
+        },
+        output,
+        timeoutMs: 600_000,
+        async execute(/** @type {any} */ value) {
+          const denied = gate();
+          if (denied) return denied;
+          if (!session.connected) return '我现在不在游戏里，先 mc_join。';
+          try {
+            return await runSteps({
+              steps: value?.steps,
+              actions,
+              session,
+              onError: value?.onError,
+              budgetMs: value?.budgetMs,
+              checkStop: () => isPlayStopped(options?.stopFile ?? options?.cfg?.stopFile),
+              logger,
+            });
+          } catch (error) {
+            return `这一串没跑完：${message(error)}`;
+          }
+        },
+      }),
+    );
   }
 
   if (notes) {

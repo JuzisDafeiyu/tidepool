@@ -5,6 +5,7 @@
   "description": "汐（xi）：人格、情绪、记忆、对话核心与 QQ 接入的组合包。",
   "dependencies": {
     "xi-core": "file:../xi-core",
+    "xi-soul": "file:../xi-soul",
     "xi-onebot": "file:../xi-onebot",
     "xi-persona-prompt": "file:../xi-persona-prompt",
     "xi-preset": "file:../xi-preset",

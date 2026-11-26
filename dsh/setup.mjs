@@ -27,6 +27,7 @@ const NM = path.join(PROFILE, 'node_modules');
 /** xi-* 插件清单（bundle 内部挂的 9 个 + 2 个 bundle 本身） */
 const XI_PLUGINS = [
   'xi-core',
+  'xi-soul',
   'xi-onebot',
   'xi-persona-prompt',
   'xi-preset',

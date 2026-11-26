@@ -1,0 +1,8 @@
+{
+  "name": "xi-shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "汐的插件共用小工具（纯库，不是 Cordis 插件）：目前是「这段提示只给她看」的判断（isMineAgent / onlyMine）",
+  "main": "index.js"
+}

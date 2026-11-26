@@ -1,0 +1,8 @@
+{
+  "name": "xi-soul",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "汐的宿主内核层：接住宿主的事件总线，看住 agent 循环与提示词拼装"
+}
