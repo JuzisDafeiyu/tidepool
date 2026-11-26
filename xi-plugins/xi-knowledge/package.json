@@ -1,0 +1,8 @@
+{
+  "name": "xi-knowledge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "她的手边资料与自学笔记：查资料、记下自己想留的东西（可分类）",
+  "type": "module",
+  "main": "index.js"
+}

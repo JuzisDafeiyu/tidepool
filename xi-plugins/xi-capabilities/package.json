@@ -1,0 +1,8 @@
+{
+  "name": "xi-capabilities",
+  "version": "0.1.0",
+  "private": true,
+  "description": "她会什么：能力时间线（说人话，不是工具名）",
+  "type": "module",
+  "main": "index.js"
+}

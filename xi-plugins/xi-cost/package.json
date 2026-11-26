@@ -1,0 +1,8 @@
+{
+  "name": "xi-cost",
+  "version": "0.1.0",
+  "private": true,
+  "description": "token 计量：读 dsh 的用量投影，按会话增量记账（只记账，不改行为）",
+  "type": "module",
+  "main": "index.js"
+}

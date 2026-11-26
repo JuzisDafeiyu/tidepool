@@ -1,0 +1,249 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>大肥鱼 · 动画验证</title>
+<style>
+  html, body { margin: 0; min-height: 100%; background: #141821; }
+  body { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px;
+         padding: 20px; box-sizing: border-box; font: 12px/1.6 Consolas, monospace; color: #8ba0c0; }
+  canvas { border-radius: 10px; background: radial-gradient(circle at 50% 35%, #2b3550, #10141c); }
+  #panel { width: 260px; display: flex; flex-direction: column; gap: 10px; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .row label { width: 74px; flex: none; color: #6d80a0; }
+  .row input[type=range] { flex: 1; accent-color: #4d6bfe; }
+  .row select { flex: 1; background: #1d2433; color: #cfe0ff; border: 1px solid #2f3a52; border-radius: 5px; padding: 3px; }
+  .row span { width: 34px; text-align: right; color: #4d6bfe; }
+  #log { color: #4a5a72; font-size: 11px; word-break: break-all; }
+  #fps { color: #4d6bfe; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="panel">
+  <!-- 场景不是「表情」：它是姿态（低头 / 闭眼 / 呼吸快慢），所以只能看、不能在这儿切 -->
+  <div class="row"><label>场景</label><span id="sceneInfo" style="width:auto;color:#8ba0c0">—（等汐推帧）</span></div>
+  <div class="row"><label>表情</label>
+    <select id="expr">
+      <option value="neutral">neutral（平静）</option>
+      <option value="happy">happy（开心）</option>
+      <option value="sleep">sleep（困/低落）</option>
+      <option value="surprised">surprised（惊讶/生气）</option>
+      <option value="dizzy">dizzy（晕）</option>
+      <option value="drag">drag（被拎起来）</option>
+    </select>
+  </div>
+  <div class="row"><label>抬头</label><input id="head" type="range" min="-100" max="100" value="0"><span id="headV">0</span></div>
+  <div class="row"><label>身体倾斜</label><input id="tilt" type="range" min="-100" max="100" value="0"><span id="tiltV">0</span></div>
+  <div class="row"><label>说话</label><input id="talk" type="range" min="0" max="100" value="0"><span id="talkV">0</span></div>
+  <div class="row"><label>被拎起来</label><input id="drag" type="range" min="0" max="100" value="0"><span id="dragV">0</span></div>
+  <div class="row"><label>走路</label><input id="walk" type="checkbox" style="accent-color:#4d6bfe"><span id="walkV">关</span></div>
+  <div class="row"><label>呼吸周期</label><input id="period" type="range" min="20" max="60" value="38"><span id="periodV">3.8</span></div>
+  <div class="row"><label>视线 X</label><input id="lookX" type="range" min="-100" max="100" value="0"><span id="lookXV">0</span></div>
+  <div class="row"><label>视线 Y</label><input id="lookY" type="range" min="-100" max="100" value="0"><span id="lookYV">0</span></div>
+  <div class="row"><label>自动演示</label><input id="auto" type="checkbox" checked style="accent-color:#4d6bfe"></div>
+  <div id="fps">-- fps</div>
+  <div id="log">加载中…</div>
+</div>
+
+<script type="module">
+import { loadWhale } from './whale-figure.js';
+
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const logEl = document.getElementById('log');
+const fpsEl = document.getElementById('fps');
+const $ = (id) => document.getElementById(id);
+
+function log(msg) { console.log('[whale] ' + msg); logEl.textContent = msg; }
+
+const fig = await loadWhale('models/whale/');
+const view = fig.model.view;
+const SCALE = 2;
+canvas.width = (view[2] - view[0]) * SCALE;
+canvas.height = (view[3] - view[1]) * SCALE;
+log('部件 ' + fig.parts.length + ' · 缺图 ' + (fig.missing.length ? fig.missing.join(',') : '无'));
+
+// ---- 从 URL 读初始参数（方便截图 / 调试：?expr=happy&head=60）----
+const q = new URLSearchParams(location.search);
+if (q.get('expr')) $('expr').value = q.get('expr');
+if (q.get('head')) $('head').value = q.get('head');
+if (q.get('tilt')) $('tilt').value = q.get('tilt');
+if (q.get('talk')) $('talk').value = q.get('talk');
+if (q.get('lookX')) $('lookX').value = q.get('lookX');
+if (q.get('lookY')) $('lookY').value = q.get('lookY');
+if (q.get('drag')) $('drag').value = q.get('drag');
+if (q.get('walk') === '1') $('walk').checked = true;
+if (q.get('auto') === '0') $('auto').checked = false;
+
+// ---- 连汐的桌宠服务（20261105：浏览器里联调，不弹桌面窗）----
+// 默认连 ws://127.0.0.1:38091；可以 ?ws=ws://... 换地址。
+const WS_URL = new URLSearchParams(location.search).get('ws') || 'ws://127.0.0.1:38091';
+let ws = null;
+let talkUntil = 0;
+
+function connectWs() {
+  try {
+    ws = new WebSocket(WS_URL);
+  } catch (error) {
+    log('连不上 ' + WS_URL + '：' + error.message);
+    return;
+  }
+  ws.onopen = () => log('已连上汐的桌宠服务：' + WS_URL);
+  ws.onclose = () => {
+    log('连接断了，3 秒后重连：' + WS_URL);
+    setTimeout(connectWs, 3000);
+  };
+  ws.onerror = () => {};
+  ws.onmessage = (event) => {
+    let msg = null;
+    try {
+      msg = JSON.parse(event.data);
+    } catch {
+      return;
+    }
+    if (msg.type === 'ping') return;
+    if (msg.type === 'speak') {
+      talkUntil = performance.now() + (Number(msg.durationMs) || 0);
+      return;
+    }
+    if (msg.type === 'speak-end') {
+      talkUntil = performance.now();
+      return;
+    }
+    // PetFrame：直接写回滑块，渲染逻辑不用改
+    if (typeof msg.expression === 'string') $('expr').value = msg.expression;
+    if (typeof msg.head === 'number') {
+      const v = Math.round(msg.head * 100);
+      $('head').value = String(v);
+      $('headV').textContent = String(v);
+    }
+    if (typeof msg.body === 'number') {
+      const v = Math.round(msg.body * 100);
+      $('tilt').value = String(v);
+      $('tiltV').textContent = String(v);
+    }
+    if (typeof msg.scene === 'string') {
+      const names = { idle: '发呆', writing: '写日记', phone: '玩手机', playing: '在玩', sleeping: '睡了', away: '不在' };
+      $('sceneInfo').textContent = (names[msg.scene] || msg.scene) + '（' + msg.scene + '）';
+    }
+    window.__lastFrame = msg;
+  };
+}
+connectWs();
+
+// 点她 → 按位置分三段报回去（和桌面窗里那版一致）
+canvas.addEventListener('pointerdown', (event) => {
+  if (event.button !== 0) return;
+  const rect = canvas.getBoundingClientRect();
+  const y = (event.clientY - rect.top) / Math.max(1, rect.height);
+  const part = y < 0.45 ? 'head' : y < 0.75 ? 'face' : 'body';
+  if (ws && ws.readyState === 1) {
+    ws.send(JSON.stringify({ type: 'poke', part }));
+    log('戳了 ' + part);
+  }
+});
+
+// ---- 状态 ----
+let t = 0;
+let last = performance.now();
+let blinkAt = -1;
+let nextBlink = 2.5 + Math.random() * 3;
+let autoExprAt = 4;
+/** 走路的步态相位（walk 勾上时按 6.5 rad/s 推进） */
+let walkPhase = 0;
+const EXPRS = ['neutral', 'happy', 'sleep', 'surprised'];
+let autoExpr = 0;
+
+// 说话自动开合（勾了"说话"时嘴巴一动一动）
+let talkPhase = 0;
+
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  t += dt;
+
+  // 眨眼：每 2.5~5.5 秒一次，闭约 110ms
+  let blink = 1;
+  if (blinkAt < 0 && t > nextBlink) blinkAt = t;
+  if (blinkAt >= 0) {
+    const k = (t - blinkAt) / 0.11;
+    if (k >= 1) { blinkAt = -1; nextBlink = t + 2.5 + Math.random() * 3; }
+    else blink = k < 0.5 ? 1 - 2 * k : 2 * k - 1;
+  }
+
+  const period = Number($('period').value) / 10;
+  const breath = Math.sin((t / period) * Math.PI * 2) * 0.5 + 0.5;
+
+  // 自动演示：定时切表情
+  if ($('auto').checked && t > autoExprAt) {
+    autoExprAt = t + 4;
+    autoExpr = (autoExpr + 1) % EXPRS.length;
+    $('expr').value = EXPRS[autoExpr];
+  }
+
+  const talkSlider = Number($('talk').value) / 100;
+  let talk = talkSlider;
+  if (performance.now() < talkUntil) {
+    // 收到「她在说话」：波形本地跑（服务只告诉开始 / 说完，不按帧推口型）
+    talkPhase += dt * 11;
+    talk = 0.55 + 0.45 * Math.abs(Math.sin(talkPhase));
+  } else if (talkSlider > 0.02) {
+    talkPhase += dt * 11;
+    talk = talkSlider * (0.55 + 0.45 * Math.abs(Math.sin(talkPhase)));
+  } else {
+    talkPhase = 0;
+  }
+
+  // 走路：相位按 6.5 rad/s 推进；模型左右来回（这一步在桌宠里换成窗口 setPosition 漂移）
+  const walking = $('walk').checked;
+  if (walking) walkPhase += dt * 6.5;
+  const offsetX = walking ? Math.sin(t * 1.6) * 18 : 0;
+
+  // 被拎起来：超过 20% 就切 drag 表情（素材里只有这一个「被拎」表情）
+  const dragVal = Number($('drag').value) / 100;
+  const expression = dragVal > 0.2 ? 'drag' : $('expr').value;
+
+  fig.render(ctx, {
+    t,
+    breath,
+    blink,
+    talk,
+    expression,
+    headAngle: Number($('head').value) / 100,
+    bodyTilt: Number($('tilt').value) / 100,
+    look: [Number($('lookX').value) / 100, Number($('lookY').value) / 100],
+    drag: dragVal,
+    walk: walking ? 1 : 0,
+    walkPhase,
+    offsetX,
+    scale: SCALE,
+  });
+
+  // 数值显示
+  $('headV').textContent = $('head').value;
+  $('tiltV').textContent = $('tilt').value;
+  $('talkV').textContent = $('talk').value;
+  $('periodV').textContent = period.toFixed(1);
+  $('lookXV').textContent = $('lookX').value;
+  $('lookYV').textContent = $('lookY').value;
+  $('dragV').textContent = $('drag').value;
+  $('walkV').textContent = walking ? '走' : '关';
+}
+
+let fpsT = performance.now();
+let fpsN = 0;
+requestAnimationFrame(function loop(now) {
+  frame(now);
+  fpsN++;
+  if (now - fpsT > 500) {
+    fpsEl.textContent = Math.round((fpsN * 1000) / (now - fpsT)) + ' fps';
+    fpsN = 0;
+    fpsT = now;
+  }
+  requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>

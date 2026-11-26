@@ -1,0 +1,8 @@
+{
+  "name": "xi-steam",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Steam 库存（等价搬自旧栈 src/steam/*）：查橘子库里有哪些游戏，想玩先查、已有的别重复买。只读。",
+  "type": "module",
+  "main": "index.js"
+}

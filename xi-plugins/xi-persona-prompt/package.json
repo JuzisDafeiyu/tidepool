@@ -1,0 +1,8 @@
+{
+  "name": "xi-persona-prompt",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "汐的人格提示词：把 companion.md 注册进系统提示"
+}

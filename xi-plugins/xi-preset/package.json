@@ -1,0 +1,8 @@
+{
+  "name": "xi-preset",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "「汐」这个 Agent 预设：装上人格 + 记忆工具"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "xi-preferences",
+  "version": "0.1.0",
+  "private": true,
+  "description": "她的喜好档案：喜欢什么、不感冒什么（会成长、会漂移，不是任务）",
+  "type": "module",
+  "main": "index.js"
+}

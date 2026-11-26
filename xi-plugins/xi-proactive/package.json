@@ -1,0 +1,9 @@
+{
+  "name": "xi-proactive",
+  "version": "0.1.0",
+  "private": true,
+  "description": "汐的空闲时间：手上没活够久了，她自己决定做点什么、说不说话",
+  "type": "module",
+  "main": "index.js",
+  "dependencies": {}
+}

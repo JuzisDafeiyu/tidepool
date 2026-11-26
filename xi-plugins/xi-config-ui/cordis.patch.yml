@@ -1,0 +1,5 @@
+# xi-config-ui：宿主侧只有一个空插件行（客户端半负责渲染）。
+- insert:
+    - id: xi-config-ui
+      name: xi-config-ui
+      config: {}

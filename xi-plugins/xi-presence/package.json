@@ -1,0 +1,8 @@
+{
+  "name": "xi-presence",
+  "version": "0.1.0",
+  "private": true,
+  "description": "在场感：她想看的时候，看一眼橘子最近在忙什么（只给文件名，不读内容）",
+  "type": "module",
+  "main": "index.js"
+}

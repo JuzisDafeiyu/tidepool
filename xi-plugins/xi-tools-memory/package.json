@@ -1,0 +1,8 @@
+{
+  "name": "xi-tools-memory",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "记忆工具：被问到时能主动翻记忆库"
+}

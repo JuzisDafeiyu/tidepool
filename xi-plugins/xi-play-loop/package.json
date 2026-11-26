@@ -1,0 +1,8 @@
+{
+  "name": "xi-play-loop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "连玩循环（批次 5）：只加「怎么把一局玩下去 / 什么时候收工 / 出了事要不要说」的引导，不加调度器",
+  "type": "module",
+  "main": "index.js"
+}

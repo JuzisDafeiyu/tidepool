@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <!--
+      只放开该放的：脚本只从本地两个源加载、不开 eval；样式与内联脚本放开是因为 l2d 会自己
+      内联注入 Cubism 运行时（实测禁掉就 `AMotion is not defined`）。页面本身是只读展示层，
+      不给 Node 能力、不写库（21 号 §五 边界）。不设 CSP 时 Electron 会打安全警告。
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' pet://app pet://deps; script-src 'self' pet://app pet://deps 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' pet://app pet://deps data: blob:; media-src 'self' pet://app pet://deps data: blob:; connect-src 'self' pet://app pet://deps ws://127.0.0.1:*; worker-src blob:"
+    />
+    <title>汐 · 桌宠</title>
+    <style>
+      /* 透明窗口：整页透明，只留模型本身（21 号 §七） */
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: transparent;
+        /* 别让页面被选中 / 拖拽高亮，桌宠不是文档 */
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      /*
+       * canvas 是**替换元素**：只写 inset:0 它不会被拉伸，会保持默认的 300×150
+       * （原来 l2d 会自己设尺寸，换成自研渲染后暴露出来：画布 300×150、模型又小又偏左上）。
+       * 所以宽高必须显式给。
+       */
+      #stage {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        /* 舞台要收得到点击 / 长按，**不能**是 drag 区域 */
+        -webkit-app-region: no-drag;
+      }
+
+      /* 状态角标：只在不正常时出现（加载中 / 失败 / 离线），正常渲染时隐藏 */
+      #status {
+        position: absolute;
+        left: 8px;
+        bottom: 8px;
+        max-width: calc(100% - 16px);
+        padding: 6px 10px;
+        border-radius: 8px;
+        background: rgba(28, 28, 32, 0.86);
+        color: #f2f2f4;
+        font: 12px/1.5 "Microsoft YaHei", system-ui, sans-serif;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      #status[hidden] {
+        display: none;
+      }
+
+      /*
+       * 气泡（批次 C）：她说话时把**那一句**冒在头顶上。
+       *
+       * 只做显示：不占鼠标（pointer-events: none），所以气泡即使压在桌面图标上也不挡点击；
+       * 也不因为气泡而加高窗口——窗口一变高，穿透判定和位置记忆全要重算。
+       */
+      #bubble {
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        top: 6px;
+        padding: 8px 11px 9px;
+        border-radius: 14px;
+        background: rgba(22, 28, 50, 0.9);
+        color: #eaf0ff;
+        font: 13px/1.55 "Microsoft YaHei", system-ui, sans-serif;
+        word-break: break-word;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+        opacity: 0;
+        transform: translateY(-4px);
+        transition: opacity 140ms ease-out, transform 140ms ease-out;
+        pointer-events: none;
+        /* 最多四行，再长就省略号（长句还是去 QQ 看全文） */
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      #bubble.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* 小尾巴：指向她脑袋那侧 */
+      #bubble::after {
+        content: "";
+        position: absolute;
+        left: 46px;
+        bottom: -6px;
+        width: 12px;
+        height: 12px;
+        background: rgba(22, 28, 50, 0.9);
+        transform: rotate(45deg);
+        border-radius: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+    <div id="bubble"></div>
+    <div id="status">正在加载模型…</div>
+
+    <script type="module" src="renderer.js"></script>
+  </body>
+</html>

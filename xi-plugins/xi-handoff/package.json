@@ -1,0 +1,19 @@
+{
+  "name": "xi-handoff",
+  "version": "0.0.1",
+  "private": true,
+  "description": "汐的会话滚动（B 方案）：交接块 + 旧会话召回",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "*"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": false
+    }
+  }
+}

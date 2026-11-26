@@ -1,0 +1,11 @@
+{
+  "name": "xi-image",
+  "version": "0.1.0",
+  "private": true,
+  "description": "图片域（等价搬自旧栈 src/image/）：登记表、人脸门、ComfyUI 客户端、工作流模板、任务存储；队列与工具后面几批。",
+  "type": "module",
+  "main": "index.js",
+  "dependencies": {
+    "mongodb": "^7.8.0"
+  }
+}

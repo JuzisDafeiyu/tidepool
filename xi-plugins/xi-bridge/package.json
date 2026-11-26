@@ -1,0 +1,8 @@
+{
+  "name": "xi-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "两条会话（QQ / 界面）之间的近况桥：只读对方会话最近几句，让记忆不断片",
+  "type": "module",
+  "main": "index.js"
+}

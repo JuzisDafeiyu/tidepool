@@ -1,0 +1,10 @@
+{
+  "Name": "Xi Stardew Bridge",
+  "Author": "橘子",
+  "Version": "0.1.0",
+  "Description": "给汐用的文件桥：每 200ms 写 state.json（时间/位置/体力/背包/附近），每 150ms 读 command.txt 执行动作。协议见 md/undoMd/20261029-27-玩星露谷.md §4.1",
+  "UniqueID": "Owner.XiStardewBridge",
+  "EntryDll": "XiStardewBridge.dll",
+  "MinimumApiVersion": "4.0.0",
+  "UpdateKeys": []
+}

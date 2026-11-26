@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    星露谷桥 mod（27 号 S1）
+
+    编译前提（20261030 已满足）：
+      1. .NET 6 SDK 或更高（本机 6.0.428）
+      2. 装好星露谷 + SMAPI，并把 GamePath 指向游戏目录
+
+    编译（在 stardew-mod/XiStardewBridge 目录下）：
+      dotnet build -c Release
+
+    注意：XML 注释里不能出现连续两个减号，说明文字里别写命令行长参数。
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <AssemblyName>XiStardewBridge</AssemblyName>
+    <RootNamespace>XiStardewBridge</RootNamespace>
+    <EnableModDeploy>false</EnableModDeploy>
+    <EnableModZip>false</EnableModZip>
+    <ModFolderName>XiStardewBridge</ModFolderName>
+  </PropertyGroup>
+
+  <!-- 游戏与 SMAPI 的引用：GamePath 由命令行 / 环境变量给，默认走 Steam 常见路径 -->
+  <PropertyGroup>
+    <GamePath Condition="'$(GamePath)' == ''">E:\steam\steamapps\common\Stardew Valley</GamePath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="StardewModdingAPI">
+      <HintPath>$(GamePath)\StardewModdingAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Stardew Valley">
+      <HintPath>$(GamePath)\Stardew Valley.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="xTile">
+      <HintPath>$(GamePath)\xTile.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MonoGame.Framework">
+      <HintPath>$(GamePath)\MonoGame.Framework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

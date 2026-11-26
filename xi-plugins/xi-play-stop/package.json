@@ -1,0 +1,8 @@
+{
+  "name": "xi-play-stop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "游戏喊停的共用那一小块：他一句「别玩了」落到 data/PLAY_STOP，各游戏每步先查它",
+  "type": "module",
+  "main": "index.js"
+}

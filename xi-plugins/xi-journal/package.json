@@ -1,0 +1,8 @@
+{
+  "name": "xi-journal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "汐的日记本：她自己的本子，想写就写，不用写总结",
+  "type": "module",
+  "main": "index.js"
+}

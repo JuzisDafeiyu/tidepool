@@ -1,0 +1,8 @@
+{
+  "name": "xi-video",
+  "version": "0.1.0",
+  "private": true,
+  "description": "视频域（迁移中）：先管权限门——video_* 只允许橘子和她的私聊用",
+  "type": "module",
+  "main": "index.js"
+}

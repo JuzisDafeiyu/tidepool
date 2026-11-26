@@ -1,0 +1,8 @@
+{
+  "name": "xi-observe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "全局错误记录：留痕 + 旁听（她失败时会主动跟你说），脱敏落盘",
+  "type": "module",
+  "main": "index.js"
+}

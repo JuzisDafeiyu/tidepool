@@ -1,0 +1,8 @@
+{
+  "name": "xi-voice",
+  "version": "0.1.0",
+  "private": true,
+  "description": "语音域：收语音转文字（本地 faster-whisper / 远程 server.py）+ 把回复念出来（本地 GPT-SoVITS）",
+  "type": "module",
+  "main": "index.js"
+}

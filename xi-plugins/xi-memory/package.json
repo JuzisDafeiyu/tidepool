@@ -1,0 +1,8 @@
+{
+  "name": "xi-memory",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "记忆：对话原文、长期记忆、摘要与到期惦记"
+}

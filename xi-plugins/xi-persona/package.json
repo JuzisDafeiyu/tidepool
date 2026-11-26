@@ -1,0 +1,8 @@
+{
+  "name": "xi-persona",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "心情与情绪：会因冷落蔫、被哄消气、睡觉不算冷落"
+}

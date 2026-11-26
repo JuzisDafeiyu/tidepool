@@ -1,0 +1,248 @@
+# 汐（xi）profile —— 迁移期专用 patch 层。
+# 手写段：模型路由 + 关掉宿主自带的收费搜索（用户 20261103 定：联网统一走 xi_web_*）。
+- id: agent-default-model
+  name: '@deepseek-ai/dsh-agent-default-model'
+  config:
+    provider: baidu
+    model: deepseek-v4.1-flash-1017
+    reasoningEffort: high
+- id: agent-preset-registry
+  name: '@deepseek-ai/dsh-agent-preset-registry'
+  config:
+    default: xi
+- id: llm-pi-ai
+  name: '@deepseek-ai/dsh-llm-pi-ai'
+  config:
+    providers:
+      baidu:
+        displayName: 百度千帆
+        apiKeyEnv: BAIDU_API_KEY
+        api: openai-completions
+        baseURL: https://qianfan.baidubce.com/v2/tokenplan/personal
+        models:
+          - id: deepseek-v4.1-flash-1017
+            name: deepseek-v4.1-flash-1017
+            contextWindow: 1024000
+            maxTokens: 384000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              off: null
+              high: high
+# 宿主的 web_search / web_fetch 是收费接口，关掉；她用 xi_web_search / xi_web_fetch
+- id: tool-web
+  name: '@deepseek-ai/dsh-tool-web'
+  config:
+    search: false
+    fetch: false
+
+# == 自动生成：来自仓库 .env（`node xi-plugins/tools/profile-from-env.mjs --write` 重新生成，别手改）==
+- id: xi-dialog
+  name: xi-dialog
+  config:
+    groupEnabled: false
+    # 20261125：换新会话（旧 xi-qq 已 105 万 token，改走这条空的）
+    privateSessionId: xi-qq-20261125
+    # 20261125 橘子改口径：不压缩，会话太长就直接归档换新的（rollover），原话全留在 Mongo。
+    # 回复被「先按已收到的发」顶成空 —— 她上一句话就是这么没发出去的。
+    # 开兜底压缩：到 80% 压一次，把老历史换成摘要。
+    emergencyCompact: false
+    emergencyCompactAt: 0.8
+
+- id: xi-doc
+  name: xi-doc
+  config:
+    dirs: ""
+    enabled: true
+    maxChars: 6000
+    maxMb: 20
+    pages: 30
+    perMinute: 5
+
+- id: xi-image
+  name: xi-image
+  config:
+    autoStart: true
+    comfyUrl: "http://127.0.0.1:8188"
+    comfyWorkdir: "D:\\Comfy-Desktop\\ComfyUI"
+    dailyQuota: 50
+    defaultPreset: "qwen"
+    faceCheck: true
+    facePython: "D:\\Comfy-Desktop\\Python312\\python.exe"
+    faceScript: "scripts/face-detect.py"
+    faceTimeoutMs: 20000
+    firstTimeoutMs: 600000
+    groupEnabled: false
+    jobTimeoutMs: 300000
+    keepDays: 30
+    maxSide: 1280
+    mongoDb: "qq_bot"
+    mongoUri: "mongodb://127.0.0.1:27017"
+    outputDir: "data/images"
+    probeTimeoutMs: 3000
+    pythonPath: "D:\\Comfy-Desktop\\Python312\\python.exe"
+    queueMax: 2
+    resultPush: true
+    startTimeoutMs: 120000
+    stateDir: "data/comfyui"
+    uploadsDir: "data/uploads"
+    workflowDir: "data/comfyui/workflows"
+
+- id: xi-insight
+  name: xi-insight
+  config:
+    days: 7
+    dbName: "qq_bot"
+    historyFile: "data/insight/mood-history.jsonl"
+    mongoUri: "mongodb://127.0.0.1:27017"
+    moodFile: "data/persona/mood.json"
+    traceDir: "data/logs"
+
+- id: xi-mc
+  name: xi-mc
+  config:
+    auth: "offline"
+    enabled: true
+    followDistance: 3
+    gotoTimeoutMs: 15000
+    host: "127.0.0.1"
+    noteDir: "data/minecraft/notes"
+    ownerPlayer: "Owner"
+    port: 25565
+    rconPassword: !!js process.env.MC_RCON_PASSWORD ?? ''
+    rconPort: 25575
+    reconnectMax: 3
+    scanRadius: 32
+    serverDir: "data/minecraft/server"
+    stopFile: "data/MC_STOP"
+    taskMaxMs: 30000
+    username: "Xi"
+    version: ""
+    worldName: "xi"
+
+- id: xi-memory
+  name: xi-memory
+  config:
+    writeEnabled: true
+
+- id: xi-music
+  name: xi-music
+  config:
+    cacheMs: 8000
+    controlEnabled: true
+    enabled: true
+    lyricsEnabled: true
+    scriptDir: "scripts/media"
+    timeoutMs: 2500
+
+- id: xi-pc
+  name: xi-pc
+  config:
+    actionRateLimit: 30
+    auditEnabled: true
+    auditKeepDays: 30
+    browserCdpUrl: ""
+    browserEnabled: true
+    browserExecutable: ""
+    browserHeadless: false
+    browserMaxText: 6000
+    browserPort: 9222
+    browserSearchEngine: "bing"
+    browserTimeoutMs: 15000
+    browserUserDataDir: "data/pc/chrome"
+    enabled: true
+    mediaPerMinute: 20
+    stepTimeoutMs: 30000
+    taskTimeoutMs: 300000
+
+- id: xi-phone
+  name: xi-phone
+  config:
+    enabled: true
+
+- id: xi-play
+  name: xi-play
+  config:
+    journalDir: "data/play"
+    journalKeepDays: 0
+    sessionFile: "data/play-session.json"
+
+- id: xi-skills
+  name: xi-skills
+  config:
+    dir: "data/skills"
+    enabled: true
+
+- id: xi-spire
+  name: xi-spire
+  config:
+    bridgeDir: "data/spire/bridge"
+    commandTimeoutMs: 15000
+    enabled: true
+    gameDir: "E:\\steam\\steamapps\\common\\SlayTheSpire"
+    javaPath: "E:\\steam\\steamapps\\common\\SlayTheSpire\\jre\\bin\\java.exe"
+    mods: "basemod,CommunicationMod"
+    startTimeoutMs: 120000
+    stopFile: "data/STS_STOP"
+
+- id: xi-stardew
+  name: xi-stardew
+  config:
+    actionTimeoutMs: 8000
+    bridgeDir: "data/stardew/bridge"
+    enabled: true
+    gameDir: "E:\\steam\\steamapps\\common\\Stardew Valley"
+    gameExe: "E:\\steam\\steamapps\\common\\Stardew Valley\\StardewModdingAPI.exe"
+    saveName: "汐_453055312"
+
+- id: xi-steam
+  name: xi-steam
+  config:
+    apiKey: !!js process.env.STEAM_API_KEY ?? ''
+    enabled: true
+    familyIds: "76561199245101438,76561198986431694"
+    steamId64: "76561199071660647"
+    steamappsDir: "E:\\steam\\steamapps"
+
+- id: xi-stickers
+  name: xi-stickers
+  config:
+    affinityMax: 100
+    affinityOwnerBonus: 15
+    affinityPickStep: 3
+    affinityStep: 1
+    catalogLimit: 30
+    dir: "data/stickers"
+    dislikeBanDays: 7
+    evictMinIdleDays: 60
+    explore: 0.05
+    feedbackDislike: -8
+    feedbackLike: 3
+    max: 500
+    prefEnabled: true
+    repeatHours: 24
+
+- id: xi-voice
+  name: xi-voice
+  config:
+    asrBaseUrl: "http://192.168.1.3:9881"
+
+- id: xi-websearch
+  name: xi-websearch
+  config:
+    cacheTtlMs: 300000
+    engines: "bing_rss,bing_html,ddg_lite"
+    fetchMaxChars: 3000
+    minIntervalMs: 1000
+    searchCount: 5
+
+- id: xi-handoff
+  name: xi-handoff
+  config:
+    enabled: true
+    rollover: true
+    rolloverThreshold: 0.7
+    rolloverMaxAgeDays: 45
+    rolloverMonthBoundary: true
+

@@ -1,0 +1,8 @@
+{
+  "name": "xi-core",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "汐的地基：配置根、数据路径、日志与服务出口"
+}

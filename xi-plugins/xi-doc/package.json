@@ -1,0 +1,12 @@
+{
+  "name": "xi-doc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "文档读取（等价搬自旧栈 src/doc/read.ts）：她能读他发来的 PDF / docx / 纯文本，只读、不执行。",
+  "type": "module",
+  "main": "index.js",
+  "dependencies": {
+    "pdf-parse": "^2.4.5",
+    "mammoth": "^1.13.0"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "xi-backup",
+  "version": "0.1.0",
+  "private": true,
+  "description": "本地数据备份：只备不可再生的（日记/知识/账本/喜好/待办…），每天固定钟点跑",
+  "type": "module",
+  "main": "index.js"
+}

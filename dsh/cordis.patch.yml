@@ -1,0 +1,33 @@
+# dsh profile 的 patch 层（跨机器通用版，由 dsh/setup.mjs 复制到 ~/.dsh/profiles/desktop）
+# 机器相关的路径一律不写死：xi-core 的 repoRoot 会从插件自身位置自动推导。
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: deepseek-account
+    model: deepseek-flash
+    reasoningEffort: high
+# 关键：不设这个的话，新建的 agent 全用 standard preset —— 不是「汐」，
+# 也就没有人格、记忆工具、日记本（20261102 踩坑：她「不调 diary_write」的真因）
+- id: agent-preset-registry
+  name: "@deepseek-ai/dsh-agent-preset-registry"
+  config:
+    default: xi
+- id: ui-settings-account
+  name: "@deepseek-ai/dsh-client-ui-settings-account"
+  config:
+    version: 1
+    step: done
+    purpose: development
+    process: standard
+    completion: completed
+    usage: detailed
+    developerTools: true
+- id: ui-chat
+  name: "@deepseek-ai/dsh-client-ui-chat"
+  config:
+    transcriptView: standard
+    performanceUsage: detailed
+- id: ui-settings
+  name: "@deepseek-ai/dsh-client-ui-settings"
+  config:
+    enabled: true

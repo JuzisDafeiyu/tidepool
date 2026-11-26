@@ -1,0 +1,8 @@
+{
+  "name": "xi-money",
+  "version": "0.1.0",
+  "private": true,
+  "description": "她的虚拟账本：每周零花、流水、攒钱目标（不碰真钱）",
+  "type": "module",
+  "main": "index.js"
+}

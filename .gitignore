@@ -1,0 +1,64 @@
+node_modules/
+# xi 插件的 vendored 依赖（cosmokit + schemastery，5 个文件约 64KB）必须入库：
+# 它是 dsh UI 配置表单的地基，缺少时插件 import z 会直接失败。
+# dsh/setup.mjs 也能从 app.asar 重新提取，入库是为了让新机器 git pull 就能用。
+!xi-plugins/node_modules/
+!xi-plugins/node_modules/**
+.venv-laya/
+dist/
+dist_backup_*/
+.tmp-mongo/
+.env
+.env.*
+!.env.example
+*.log
+# 只忽略仓库根的日志目录（20261029 修正：原来是 `logs/`，匹配任意层级，
+# 把源码目录 `src/logs/`（ExecLogStore / debug_trace 工具）整个吞掉了，
+# 导致任何克隆/新机器都没有这两个文件、编译必然失败）
+/logs/
+.DS_Store
+
+# 运行时数据（模型/浏览器配置/工具环境，约 12GB）
+#
+# 例外：`data/tmp/*-test.mjs` 与总闸 `run-all-tests.mjs` **入库**（20261105 橘子定）。
+# 它们是离线自检（Mongo 用 qq_bot_test、日记/经历用临时目录），不碰她的真档；
+# 但每台机各存一份会漂移——20261105 公司机对齐时 6 个红全是副本落后于代码造成的。
+/data/*
+!/data/tmp/
+/data/tmp/*
+!/data/tmp/*-test.mjs
+!/data/tmp/run-all-tests.mjs
+
+# 旧源码备份（20261029 修正：原来是 `backup/`，同样吞掉了 `src/backup/`）
+/backup/
+
+# 构建与本地缓存
+.idea/
+.codebuddy/
+.dsh-log/
+*.tsbuildinfo
+*.pid
+__pycache__/
+*.pyc
+
+# 本地 Live2D 桌宠（21 号 §3.3 / §十二）：Cubism Core 与模型受 Live2D 授权约束，都不进 Git
+electron-live2d/vendor/
+electron-live2d/models/
+# 桌宠窗口记住的位置（本机状态，换机不该带过去）
+electron-live2d/window-state.json
+
+# 密钥/证书
+*.pem
+*.key
+*.pfx
+
+# C# 编译产物（星露谷桥接 mod）：bin/ 含 dll 与还原的 NuGet 依赖，obj/ 是中间文件，都不进 Git
+stardew-mod/**/bin/
+stardew-mod/**/obj/
+
+# ���������ʱ���ӣ�junction ָ���Ŀ¼������ʱ����Ҫ������⣩
+xi-plugins/node_modules/
+
+# 一次性临时脚本（20261117）：调试用的草稿，别入库
+scripts/_tmp-*
+scripts/_probe.ps1

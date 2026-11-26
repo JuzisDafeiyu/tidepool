@@ -1,0 +1,8 @@
+{
+  "name": "xi-pc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "汐的电脑操控（第一批：看得见）——截图 / 窗口 / 进程 / 剪贴板 / 资源，截图可以发给他；键鼠、开程序、浏览器、IDE 留到后面几批。",
+  "type": "module",
+  "main": "index.js"
+}

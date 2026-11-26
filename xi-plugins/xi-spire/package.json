@@ -1,0 +1,11 @@
+{
+  "name": "xi-spire",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "汐玩《杀戮尖塔》：身体 + 手脚 + 工具（第一批，不含连玩循环）",
+  "main": "index.js",
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "*"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "xi-context",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "每轮把「想起来的记忆」注入上下文"
+}

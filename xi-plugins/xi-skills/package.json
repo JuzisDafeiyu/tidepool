@@ -1,0 +1,8 @@
+{
+  "name": "xi-skills",
+  "version": "0.1.0",
+  "private": true,
+  "description": "过程技能（等价搬自旧栈 src/skills/procedure-*）：目标 + 步骤 + 成功判据；草稿跑通才转正、失败多会降下去、长期不用休眠。",
+  "type": "module",
+  "main": "index.js"
+}

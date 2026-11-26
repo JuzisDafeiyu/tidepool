@@ -1,0 +1,11 @@
+{
+  "name": "xi-live2d",
+  "version": "0.1.0",
+  "private": true,
+  "description": "桌宠宿主半：把她的状态推给透明置顶小窗，收他的戳（不动心情，只演 + 记一笔）",
+  "type": "module",
+  "main": "index.js",
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

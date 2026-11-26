@@ -1,0 +1,8 @@
+{
+  "name": "xi-play",
+  "version": "0.1.0",
+  "private": true,
+  "description": "她自己的时间（等价搬自旧栈 src/play/session.ts + startup.ts）：续玩进度 + 开机提示；不给工具、不主动催。",
+  "type": "module",
+  "main": "index.js"
+}

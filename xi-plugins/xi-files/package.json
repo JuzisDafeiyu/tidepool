@@ -1,0 +1,8 @@
+{
+  "name": "xi-files",
+  "version": "0.1.0",
+  "private": true,
+  "description": "她的「删」：软删到 data/trash（读写改查走宿主 read/write/edit/glob/grep）",
+  "type": "module",
+  "main": "index.js"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "xi-dialog",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "对话核心：收消息 → 想起 → 回一句"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "xi-stickers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "她自己的表情包（等价搬自旧栈 src/stickers/）：这一批只有选图算法（加权随机 + 新鲜度 + 探索 + 漂移），仓库与工具下一批。",
+  "type": "module",
+  "main": "index.js"
+}

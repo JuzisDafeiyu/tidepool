@@ -1,0 +1,19 @@
+{
+  "name": "xi-own-time",
+  "version": "0.0.1",
+  "private": true,
+  "description": "汐自己的时间：独处状态机、时间线、活力与主动开口（重做中）",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "*"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": false
+    }
+  }
+}

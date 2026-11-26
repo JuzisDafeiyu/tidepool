@@ -1,0 +1,8 @@
+{
+  "name": "xi-music",
+  "version": "0.1.0",
+  "private": true,
+  "description": "音乐（等价搬自旧栈 src/music/）：知道他在听什么、能接一句歌词、能切歌；群聊不给。",
+  "type": "module",
+  "main": "index.js"
+}

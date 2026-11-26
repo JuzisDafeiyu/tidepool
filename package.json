@@ -1,0 +1,59 @@
+{
+  "name": "qq-group-bot",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "汐（QQ 机器人）的宿主仓库：她跑在 dsh 上（xi-plugins），旧的 langchain 栈已下线（20261118）",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "api:sync": "node scripts/snowluma-api.mjs",
+    "db:dump": "node scripts/dump-mongodb.mjs",
+    "db:restore": "node scripts/restore-mongodump.mjs",
+    "mc:probe": "tsx scripts/mc-probe.ts",
+    "kb:minecraft": "tsx scripts/kb/fetch-minecraft.ts",
+    "kb:spire": "tsx scripts/kb/fetch-spire.ts",
+    "spire:setup": "tsx scripts/spire-setup.ts",
+    "image:smoke": "tsx scripts/image-smoke.ts",
+    "vlm": "scripts\\vlm\\start.cmd",
+    "embed": "scripts\\embed\\start.cmd",
+    "websearch:start": "tsx scripts/websearch/server.ts",
+    "pet:start": "electron electron-live2d/main.js",
+    "pet:local": "node electron-live2d/start.mjs",
+    "pet:local-check": "node electron-live2d/start.mjs --selftest",
+    "pet:fake": "node scripts/pet-fake-server.mjs",
+    "pet:check": "electron electron-live2d/main.js --selftest",
+    "reboot:check": "node scripts/reboot-check.mjs",
+    "laya:start": ".venv-laya\\Scripts\\python.exe scripts/laya/server.py"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.2.18",
+    "@langchain/langgraph": "^1.5.1",
+    "@langchain/openai": "^1.6.2",
+    "dotenv": "^16.4.5",
+    "langchain": "^1.5.18",
+    "mammoth": "^1.13.0",
+    "mineflayer": "^4.39.0",
+    "mineflayer-pathfinder": "^2.4.5",
+    "mongodb": "^7.7.0",
+    "pdf-parse": "^2.4.5",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.5",
+    "silk-wasm": "^3.7.1",
+    "ws": "^8.18.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "@types/node": "^22.20.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/ws": "^8.18.2",
+    "electron": "^45.1.0",
+    "l2d": "^2.1.1",
+    "linkedom": "^0.18.14",
+    "tsx": "^4.23.15",
+    "turndown": "^7.2.4",
+    "typescript": "^5.9.3"
+  }
+}

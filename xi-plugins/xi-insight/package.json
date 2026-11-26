@@ -1,0 +1,14 @@
+{
+  "name": "xi-insight",
+  "version": "0.1.0",
+  "private": true,
+  "description": "「这周她厚了没有」周视图（等价搬自旧栈 src/insight/week.ts）：只读、离线跑，不注册工具、不进她的上下文。",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "xi-week": "week.mjs"
+  },
+  "dependencies": {
+    "mongodb": "^7.8.0"
+  }
+}

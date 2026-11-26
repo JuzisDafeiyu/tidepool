@@ -1,0 +1,8 @@
+{
+  "name": "xi-phone",
+  "version": "0.1.0",
+  "private": true,
+  "description": "汐的手机操控：一步一步看屏幕、点、滑、输入、发帖、自己刷手机（MuMu 模拟器 + ADB）",
+  "type": "module",
+  "main": "index.js"
+}

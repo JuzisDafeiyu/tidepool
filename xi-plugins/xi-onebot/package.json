@@ -1,0 +1,8 @@
+{
+  "name": "xi-onebot",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "QQ 接入（OneBot v11）：收发消息、断线重连、去重"
+}
